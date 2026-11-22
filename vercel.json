@@ -31,6 +31,16 @@
       "source": "/rentals.html",
       "destination": "/how-it-works#rentals",
       "permanent": true
+    },
+    {
+      "source": "/stories",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/stories.html",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [
