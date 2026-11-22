@@ -1,105 +1,98 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>How it works | Vive Libre</title>
-<meta name="description" content="From a first conversation to settling in: how Vive Libre guides international buyers through finding, buying and moving to the Costa Blanca safely: trusted advisers, the legal checks that matter, seasonal rentals and orientation days, and a single point of contact." />
-<meta property="og:title" content="How Vive Libre works: your buyer's agent and relocation partner" />
-<meta property="og:type" content="website" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet" />
-
-<link rel="canonical" href="https://vivelibrespain.com/how-it-works" />
-<meta property="og:url" content="https://vivelibrespain.com/how-it-works" />
-<meta property="og:site_name" content="Vive Libre" />
-<meta property="og:locale" content="en_GB" />
-<meta property="og:image" content="https://vivelibrespain.com/images/photos/hero.jpg" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta property="og:description" content="From a first conversation to settling in: how Vive Libre guides international buyers through finding, buying and moving to the Costa Blanca safely: trusted advisers, the legal checks that matter, seasonal rentals and orientation days, and a single point of contact." />
+<meta name="description" content="How Vive Libre guides international buyers from first call to settling in on the Costa Blanca: advisers, legal checks, orientation days and settling in.">
+<link rel="canonical" href="https://vivelibrespain.com/how-it-works">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vive Libre">
+<meta property="og:title" content="How Vive Libre works: your buyer's agent and relocation partner">
+<meta property="og:description" content="How Vive Libre guides international buyers from first call to settling in on the Costa Blanca: advisers, legal checks, orientation days and settling in.">
+<meta property="og:url" content="https://vivelibrespain.com/how-it-works">
+<meta property="og:image" content="https://vivelibrespain.com/images/photos/villa.jpg?v=5">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Vive Libre works: your buyer's agent and relocation partner">
+<meta name="twitter:description" content="How Vive Libre guides international buyers from first call to settling in on the Costa Blanca: advisers, legal checks, orientation days and settling in.">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<!-- TODO: self-host Hanken Grotesk (download the woff2 files, add @font-face to styles.css, remove these Google Fonts links and update the Fonts line in privacy.html) -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css?v=28">
 <script defer src="/_vercel/insights/script.js"></script>
-<link rel="icon" href="images/favicon.svg" />
-<link rel="stylesheet" href="styles.css?v=27" />
 <style>
-  /* Journey timeline */
-  .journey { display: grid; gap: 0; margin-top: clamp(2rem,4vw,3rem); }
-  .step {
-    display: grid; grid-template-columns: minmax(0,0.9fr) minmax(0,1.1fr); gap: clamp(1.5rem,4vw,4rem);
-    padding-block: clamp(2rem,4vw,3.2rem); border-top: 1px solid var(--line); align-items: start;
-  }
-  .step:last-child { border-bottom: 1px solid var(--line); }
-  .step-index { display: flex; align-items: baseline; gap: 1rem; }
-  .step-index .no { font-family: var(--mono); font-size: 0.78rem; color: var(--ochre); letter-spacing: 0.12em; padding-top: 0.3rem; }
-  .step-index h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
-  .step p { color: var(--ink-soft); }
-  .step .ph { margin-top: 1.2rem; aspect-ratio: 16/9; }
-  @media (max-width: 760px){ .step { grid-template-columns: minmax(0,1fr); gap: 1rem; } }
-
-  /* FAQ */
-  .faq { border-top: 1px solid var(--line); }
-  .faq details { border-bottom: 1px solid var(--line); }
-  .faq summary { list-style: none; cursor: pointer; padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-family: var(--serif); font-size: clamp(1.25rem,2.2vw,1.7rem); color: var(--ink); }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary .ic { flex: none; width: 26px; height: 26px; position: relative; transition: transform .4s var(--ease); }
-  .faq summary .ic::before, .faq summary .ic::after { content:""; position:absolute; background: var(--ochre); }
-  .faq summary .ic::before { top: 12px; left: 3px; right: 3px; height: 1.5px; }
-  .faq summary .ic::after { left: 12px; top: 3px; bottom: 3px; width: 1.5px; transition: transform .4s var(--ease); }
-  .faq details[open] summary .ic::after { transform: scaleY(0); }
-  .faq .ans { padding: 0 0 1.6rem; color: var(--ink-soft); max-width: 70ch; }
-  .faq .ans p + p { margin-top: 0.9rem; }
-  /* Buying safely */
-  #buying-safely, #rentals { scroll-margin-top: 72px; }
-  /* Rentals & orientation */
-  .tier { background:var(--shell); border:1px solid var(--line); border-radius:var(--radius); padding:clamp(1.6rem,3vw,2.4rem); display:flex; flex-direction:column; height:100%; }
-  .tier.feature-tier { border-color:var(--lilac); box-shadow: var(--shadow-soft); position:relative; }
-  .tier.feature-tier::before { content:"Most popular"; position:absolute; top:-1px; right:1.6rem; transform:translateY(-50%); background:var(--lilac); color:#fff; font-size:0.66rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; padding:0.4em 0.8em; border-radius:100px; }
-  .tier h3 { font-size:1.7rem; }
-  .tier .sub { color:var(--ink-mute); font-size:0.95rem; margin-top:.3rem; }
-  .tier .list-check { margin-top:1.4rem; margin-bottom:1.6rem; }
-  .tier .btn { margin-top:auto; justify-content:center; }
-  .promise-grid { margin-top: clamp(2rem,4vw,3rem); }
-  .guide-img { aspect-ratio: 16/7; border-radius: var(--radius); overflow: hidden; }
-  .guide { max-width: 720px; margin: clamp(2rem,5vw,3.5rem) auto 0; }
-  .guide h3 { font-size: clamp(1.5rem,2.6vw,2rem); margin-top: clamp(2rem,4vw,2.8rem); }
-  .guide h3:first-child { margin-top: 0; }
-  .guide p { margin-top: 1rem; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.7; }
-  .guide .list-check { margin-top: 1.1rem; }
-  .guide-note { margin-top: clamp(2rem,4vw,2.8rem); padding: 1.2rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sand); font-size: .95rem; color: var(--ink-soft); }
-  @media (max-width:600px){ .guide-img { aspect-ratio: 4/3; } }
+.journey { display: grid; gap: 0; margin-top: clamp(2rem, 4vw, 3rem); }
+.step { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 4vw, 4rem); padding-block: clamp(2rem, 4vw, 3.2rem); border-top: 1px solid var(--line); align-items: start; }
+.step:last-child { border-bottom: 1px solid var(--line); }
+.step-index { display: flex; align-items: baseline; gap: 1rem; }
+.step-index .no { font-family: var(--mono); font-size: 0.78rem; color: var(--ochre); letter-spacing: 0.12em; padding-top: 0.3rem; }
+.step-index h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
+.step p { color: var(--ink-soft); }
+.step .ph { margin-top: 1.2rem; aspect-ratio: 16 / 9; }
+@media (max-width: 760px) { .step { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-family: var(--serif); font-size: clamp(1.25rem, 2.2vw, 1.7rem); color: var(--ink); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .ic { flex: 0 0 auto; width: 26px; height: 26px; position: relative; transition: transform .4s var(--ease); }
+.faq summary .ic::before, .faq summary .ic::after { content: ""; position: absolute; background: var(--ochre); }
+.faq summary .ic::before { top: 12px; left: 3px; right: 3px; height: 1.5px; }
+.faq summary .ic::after { left: 12px; top: 3px; bottom: 3px; width: 1.5px; transition: transform .4s var(--ease); }
+.faq details[open] summary .ic::after { transform: scaleY(0); }
+.faq .ans { padding: 0 0 1.6rem; color: var(--ink-soft); max-width: 70ch; }
+.faq .ans p + p { margin-top: 0.9rem; }
+#buying-safely, #rentals { scroll-margin-top: 72px; }
+.tier { background: var(--shell); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.6rem, 3vw, 2.4rem); display: flex; flex-direction: column; height: 100%; }
+.tier.feature-tier { border-color: var(--lilac); box-shadow: var(--shadow-soft); position: relative; }
+.tier.feature-tier::before { content: "Most popular"; position: absolute; top: -1px; right: 1.6rem; transform: translateY(-50%); background: var(--lilac); color: #fff; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4em 0.8em; border-radius: 100px; }
+.tier h3 { font-size: 1.7rem; }
+.tier .sub { color: var(--ink-mute); font-size: 0.95rem; margin-top: 0.3rem; }
+.tier .list-check { margin-top: 1.4rem; margin-bottom: 1.6rem; }
+.tier .btn { margin-top: auto; justify-content: center; }
+.bg-deep .tier .list-check li { color: var(--ink-soft); }
+.bg-deep .tier h3 { color: var(--ink); }
+.promise-grid { margin-top: clamp(2rem, 4vw, 3rem); }
+.guide-img { aspect-ratio: 16 / 7; border-radius: var(--radius); overflow: hidden; }
+.guide { max-width: 720px; margin: clamp(2rem, 5vw, 3.5rem) auto 0; }
+.guide h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-top: clamp(2rem, 4vw, 2.8rem); }
+.guide h3:first-child { margin-top: 0; }
+.guide p { margin-top: 1rem; color: var(--ink-soft); font-size: 1.05rem; line-height: 1.7; }
+.guide p a { color: var(--sea); text-decoration: underline; text-underline-offset: 3px; }
+.guide .list-check { margin-top: 1.1rem; }
+.guide-note { margin-top: clamp(2rem, 4vw, 2.8rem); padding: 1.2rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sand); font-size: 0.95rem; color: var(--ink-soft); }
+@media (max-width: 600px) { .guide-img { aspect-ratio: 4 / 3; } }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="horizonGrad" x1="6" y1="10" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4FA6D6"></stop><stop offset="0.52" stop-color="#74CEC9"></stop><stop offset="1" stop-color="#A6D8EC"></stop></linearGradient></defs></svg>
 
-<!-- HEADER -->
-<header class="site-header">
+<header class="site-header solid">
   <div class="nav-inner">
-    <a class="brand" href="/" aria-label="Vive Libre home"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="13"></circle><line x1="9" y1="44" x2="55" y2="44"></line><line x1="15" y1="51" x2="49" y2="51"></line><line x1="23" y1="58" x2="41" y2="58"></line></svg><span class="brand-text">Vive Libre<span class="vl-sub">Costa Blanca</span></span></a>
+    <a aria-label="Vive Libre home" class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="13"></circle><line x1="9" y1="44" x2="55" y2="44"></line><line x1="15" y1="51" x2="49" y2="51"></line><line x1="23" y1="58" x2="41" y2="58"></line></svg><span class="brand-text">Vive Libre<span class="vl-sub">Costa Blanca</span></span></a>
     <button class="nav-toggle" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav class="nav-menu">
       <ul class="nav-links">
-        <li><a href="/about" data-i18n="nav.about">About</a></li>
-        <li><a href="/how-it-works" aria-current="page" data-i18n="nav.how">How it works</a></li>
-        <li><a href="/areas" data-i18n="nav.areas">Areas &amp; homes</a></li>
-        <li><a class="nav-cta" href="/contact" data-i18n="nav.book">Book a call</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a aria-current="page" href="how-it-works.html">How it works</a></li>
+        <li><a href="areas.html">Areas &amp; homes</a></li>
+        <li><a class="nav-cta" href="contact.html">Book a call</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<!-- PAGE HERO -->
-<section class="page-hero on-sea" data-screen-label="How it works hero">
-  <div class="page-hero-deco" aria-hidden="true"><div class="sea"></div><div class="hero-grain"></div></div>
+<section class="page-hero on-sea">
   <div class="wrap">
-    <span class="kicker on-dark reveal in">How it works</span>
-    <h1 class="display reveal in" style="margin-top:1.2rem">One partner, the whole way through.</h1>
-    <p class="lead reveal in d1">We guide you from the first daydream to the day you settle in, handling the people, the paperwork and the fine print so you can stay focused on the life you're moving toward.</p>
+    <span class="kicker on-dark reveal">How it works</span>
+    <h1 class="display reveal" style="margin-top:1.2rem">One partner, the whole way through.</h1>
+    <p class="lead reveal d1">We guide you from the first daydream to the day you settle in, handling the people, the paperwork and the fine print so you can stay focused on the life you're moving towards.</p>
   </div>
 </section>
 
-<!-- JOURNEY -->
-<section class="section bg-shell" data-screen-label="The journey">
+<section class="section bg-shell">
   <div class="wrap">
     <div class="reveal">
       <span class="kicker">The journey</span>
@@ -108,41 +101,32 @@
     <div class="journey">
       <div class="step reveal">
         <div class="step-index"><span class="no">01</span><h3>Pre-sale consultation</h3></div>
-        <div>
-          <p>A relaxed, no-obligation conversation. We listen to the dream, the practicalities and the worries, and tell you honestly how we can help and what to expect.</p>
-        </div>
+        <div><p>A relaxed, no-obligation conversation. We listen to the dream, the practicalities and the worries, and tell you honestly how we can help and what to expect.</p></div>
       </div>
       <div class="step reveal">
         <div class="step-index"><span class="no">02</span><h3>Understanding your requirements</h3></div>
-        <div>
-          <p>We build a clear brief together: budget, must-haves, the feeling you're after. We'll challenge assumptions kindly and help you weigh trade-offs you might not have considered: aspect, winter sun, distance to schools and airports.</p>
-        </div>
+        <div><p>We build a clear brief together: budget, must-haves, the feeling you're after. We'll challenge assumptions kindly and help you weigh trade-offs you might not have considered: aspect, winter sun, distance to schools and airports.</p></div>
       </div>
       <div class="step reveal">
         <div class="step-index"><span class="no">03</span><h3>Curated selection &amp; viewings</h3></div>
         <div>
           <p>We search the whole market, including off-market and pre-launch homes, and present a shortlist worth your time. When you visit, viewings are planned around you, with our honest read on each property.</p>
-          <div class="ph has-photo" style="aspect-ratio:16/9; margin-top:1.2rem"><img class="scene" src="images/photos/villa.jpg?v=5" alt="A curated high-end home with pool and sea views" /></div>
+          <div class="ph has-photo" style="aspect-ratio:16/9; margin-top:1.2rem"><img class="scene" src="https://vivelibrespain.com/images/photos/villa.jpg?v=5" alt="A curated high-end home with pool and sea views"></div>
         </div>
       </div>
       <div class="step reveal">
         <div class="step-index"><span class="no">04</span><h3>Negotiation &amp; purchase support</h3></div>
-        <div>
-          <p>We negotiate on your behalf and coordinate the trusted people who make it safe: lawyer, gestor, notary, bank. We track every document and deadline so nothing stalls and nothing surprises you.</p>
-        </div>
+        <div><p>We negotiate on your behalf and coordinate the trusted people who make it safe: lawyer, gestor, notary, bank. We track every document and deadline so nothing stalls and nothing surprises you.</p></div>
       </div>
       <div class="step reveal">
         <div class="step-index"><span class="no">05</span><h3>Settling in</h3></div>
-        <div>
-          <p>Keys are the beginning, not the end. Utilities, residency, schools, interiors, the right builder, the social side, and an introduction to a community of people who've made the same move.</p>
-        </div>
+        <div><p>Keys are the beginning, not the end. Utilities, residency, schools, interiors, the right builder, the social side, and an introduction to a community of people who've made the same move.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TWO LAYERS -->
-<section class="section bg-deep" data-screen-label="Service layers">
+<section class="section bg-deep">
   <div class="wrap">
     <div class="reveal">
       <span class="kicker on-dark">What's included</span>
@@ -178,8 +162,7 @@
   </div>
 </section>
 
-<!-- BUYING SAFELY -->
-<section class="section bg-sand" id="buying-safely" data-screen-label="Buying safely">
+<section class="section bg-sand" id="buying-safely">
   <div class="wrap">
     <div class="measure reveal">
       <span class="kicker">Buying safely</span>
@@ -187,17 +170,17 @@
       <p style="margin-top:1.3rem; color:var(--ink-soft)">Buying abroad means trusting people you've never met, in a language you may not speak, under a legal system you don't know. Here's how we make sure it goes right.</p>
     </div>
     <div class="grid g-4 promise-grid">
-<div class="feature reveal "><span class="num">01</span><h3>Trusted advisers</h3><p>Every lawyer, broker and specialist we introduce is someone we've worked with and would use ourselves.</p></div>
-<div class="feature reveal d1"><span class="num">02</span><h3>Independent advice</h3><p>We look at every home with your interests first, and tell you plainly if something isn't right.</p></div>
-<div class="feature reveal d2"><span class="num">03</span><h3>Your money protected</h3><p>Funds move through regulated channels and your lawyer, never in cash.</p></div>
-<div class="feature reveal d3"><span class="num">04</span><h3>Nothing hidden</h3><p>You'll know every cost, every step and every document before you sign.</p></div>
-</div>
+      <div class="feature reveal"><span class="num">01</span><h3>Trusted advisers</h3><p>Every lawyer, broker and specialist we introduce is someone we've worked with and would use ourselves.</p></div>
+      <div class="feature reveal d1"><span class="num">02</span><h3>Independent advice</h3><p>We look at every home with your interests first, and tell you plainly if something isn't right.</p></div>
+      <div class="feature reveal d2"><span class="num">03</span><h3>Your money protected</h3><p>Funds move through regulated channels and your lawyer, never in cash.</p></div>
+      <div class="feature reveal d3"><span class="num">04</span><h3>Nothing hidden</h3><p>You'll know every cost, every step and every document before you sign.</p></div>
+    </div>
   </div>
 </section>
 
-<section class="section bg-shell" data-screen-label="Buying safely guide">
+<section class="section bg-shell">
 <div class="wrap">
-<div class="ph has-photo guide-img reveal"><img class="scene" src="images/photos/advisers-villa.jpg" alt="A Vive Libre adviser showing a couple around a villa with a pool on the Costa Blanca" style="object-position: 50% 72%;" loading="lazy" /></div>
+<div class="ph has-photo guide-img reveal"><img class="scene" src="images/photos/advisers-villa.jpg" alt="A Vive Libre adviser showing a couple around a villa with a pool on the Costa Blanca" style="object-position: 50% 72%;" loading="lazy"></div>
 <article class="guide reveal">
 <h3>We work with trusted advisers</h3>
 <p>Buying in Spain involves lawyers, notaries, banks, surveyors, tax advisers and gestors. We've built a network of independent professionals who work with international buyers every day, speak your language and answer their phones. You choose who to appoint; we make sure you're choosing from people with a proven track record.</p>
@@ -212,8 +195,8 @@
 <p>Your lawyer carries out these checks before you commit. We make sure none are skipped.</p>
 <ul class="list-check"><li>The nota simple from the land registry, which confirms ownership and any debts or charges against the property</li><li>The land registry and the catastro match: size, boundaries and buildings</li><li>Planning status: extensions, pools and conversions are legal and registered</li><li>The licence of first occupation, or its equivalent, for new and recently built homes</li><li>No unpaid community fees, IBI or utility bills, which can follow the property</li><li>For rural homes, that the land and buildings are legal and the plot is what you think it is</li></ul>
 <h3>How the buying process works</h3>
-<ul class="list-check"><li><strong>Reservation</strong>: a small deposit takes the home off the market while your lawyer runs the checks</li><li><strong>Private purchase contract</strong>: often an arras contract, with a deposit (commonly around 10%) and clear terms if either side pulls out</li><li><strong>Completion</strong>: you sign the deed at the notary, pay the balance and receive the keys</li><li><strong>Registration</strong>: your lawyer registers the deed in your name at the land registry</li></ul>
-<p><a href="/buying-process">See the full buying process, with timings and costs</a></p>
+<ul class="list-check"><li><strong>Reservation</strong>: a small deposit takes the home off the market while your lawyer runs the checks</li><li><strong>Private purchase contract</strong>: often an arras contract, with a deposit (commonly around 10%%) and clear terms if either side pulls out</li><li><strong>Completion</strong>: you sign the deed at the notary, pay the balance and receive the keys</li><li><strong>Registration</strong>: your lawyer registers the deed in your name at the land registry</li></ul>
+<p><a href="buying-process.html">See the full buying process, with timings and costs</a></p>
 <h3>The things summer buyers overlook</h3>
 <ul class="list-check"><li><strong>Winter sun</strong>: in winter the sun sits low, and a north-facing home or a plot in a valley can lose direct sun for months</li><li><strong>Multiple listings</strong>: the same home is often listed by several agencies at different prices; we search across them all, and off-market</li><li><strong>Renders and photos</strong>: they flatter, so we check the view, the light and what's around the property in person</li></ul>
 <h3>A survey is worth it</h3>
@@ -223,9 +206,7 @@
 </div>
 </section>
 
-<!-- RENTALS & ORIENTATION -->
-<!-- RENTALS -->
-<section class="section bg-sand" id="rentals" data-screen-label="Rentals and orientation">
+<section class="section bg-sand" id="rentals">
   <div class="wrap">
     <div class="measure reveal" style="margin-bottom:clamp(2.5rem,5vw,3.5rem)">
       <span class="kicker">Rentals &amp; orientation</span>
@@ -238,24 +219,22 @@
         <h3 style="margin-top:1.1rem; font-size:clamp(1.6rem,2.6vw,2.2rem)">Live here for a season first.</h3>
         <p style="margin-top:1.3rem; color:var(--ink-soft)">We recommend renting in the area for a season before you buy. A winter here teaches you more than a dozen summer viewings: which valley keeps its sun, which town comes alive off-season, which commute you can actually live with.</p>
         <p style="margin-top:1.1rem; color:var(--ink-soft)">We help you find a quality rental in the right spot and introduce you to daily life, so your eventual purchase is made with confidence, not a leap of faith.</p>
-        <a class="tlink" href="/contact" style="margin-top:1.6rem">Ask about rentals <span class="arr">→</span></a>
+        <a class="tlink" href="contact.html" style="margin-top:1.6rem">Ask about rentals <span class="arr">→</span></a>
       </div>
       <div class="reveal d1">
-        <div class="ph has-photo" style="aspect-ratio:4/5"><img class="scene" src="images/photos/seasonal.jpg" alt="The bay of Altea at sunset" /></div>
+        <div class="ph has-photo" style="aspect-ratio:4/5"><img class="scene" src="https://vivelibrespain.com/images/photos/seasonal.jpg" alt="The bay of Altea at sunset"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ORIENTATION -->
-<section class="section bg-deep" data-screen-label="Orientation">
+<section class="section bg-deep">
   <div class="wrap">
     <div class="measure reveal">
       <span class="kicker on-dark">The orientation experience</span>
       <h2 style="margin-top:1.1rem; color:var(--shell)">A day made to help you choose with your heart and your head.</h2>
       <p class="lead" style="margin-top:1.2rem; color:var(--on-deep-soft)">Not a property tour, but an introduction to the coast itself. We drive you through the towns that fit your brief, talk through the trade-offs, make the introductions that matter, and pause for a long lunch at a restaurant we love. You leave knowing where you want to be.</p>
     </div>
-
     <div class="grid g-2" style="margin-top:clamp(2.5rem,5vw,3.5rem); align-items:stretch">
       <div class="tier feature-tier reveal">
         <span class="card-tag" style="color:var(--lilac-deep)">Private</span>
@@ -268,7 +247,7 @@
           <li>Lunch at a high-end restaurant, on us</li>
           <li>Optionally extended with a 5-star partner hotel stay for a wider search</li>
         </ul>
-        <a class="btn btn-lilac" href="/contact">Enquire about a private day <span class="arr">→</span></a>
+        <a class="btn btn-lilac" href="contact.html">Enquire about a private day <span class="arr">→</span></a>
       </div>
       <div class="tier reveal d1">
         <span class="card-tag" style="color:var(--ochre)">Small group</span>
@@ -281,15 +260,14 @@
           <li>A relaxed group lunch included</li>
           <li>A lower-cost way to get your bearings</li>
         </ul>
-        <a class="btn btn-ghost on-dark" href="/contact">Join a group day <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="contact.html">Join a group day <span class="arr">→</span></a>
       </div>
     </div>
-    <p class="fineprint reveal" style="color:var(--on-deep-soft); margin-top:1.6rem">Orientation fees can be credited toward our buyer's agent service if you go on to purchase with us. We'll explain everything on your discovery call.</p>
+    <p class="fineprint reveal" style="color:var(--on-deep-soft); margin-top:1.6rem">Orientation fees can be credited towards our buyer's agent service if you go on to purchase with us. We'll explain everything on your discovery call.</p>
   </div>
 </section>
 
-<!-- WHY IT WORKS -->
-<section class="section bg-shell" data-screen-label="Why orientation">
+<section class="section bg-shell">
   <div class="wrap">
     <div class="grid g-3">
       <div class="feature reveal">
@@ -311,16 +289,15 @@
   </div>
 </section>
 
-<!-- VALUE / FEE -->
-<section class="section bg-sand" data-screen-label="Value and fee">
+<section class="section bg-sand">
   <div class="wrap">
     <div class="split">
       <div class="reveal">
         <span class="kicker">The value</span>
-        <h2 style="margin-top:1.1rem">A single, transparent fee, and real money saved.</h2>
+        <h2 style="margin-top:1.1rem">A clear, fixed fee, and real money saved.</h2>
         <p style="margin-top:1.3rem; color:var(--ink-soft)">We work on a fixed professional fee, agreed up front, the same whatever the price of the home. Our focus is one thing only: getting the best possible outcome for you.</p>
         <p style="margin-top:1.1rem; color:var(--ink-soft)">The negotiation often covers the fee, before you count the months of time, the costly mistakes avoided, and the simple peace of mind.</p>
-        <a class="tlink" href="/contact" style="margin-top:1.6rem">Discuss your move <span class="arr">→</span></a>
+        <a class="tlink" href="contact.html" style="margin-top:1.6rem">Discuss your move <span class="arr">→</span></a>
       </div>
       <div class="reveal d1">
         <div class="card" style="padding:2rem">
@@ -332,7 +309,7 @@
             <li>Costly mistakes seen coming and avoided</li>
             <li>A trusted team assembled around you</li>
           </ul>
-          <hr class="rule" style="margin-block:1.6rem" />
+          <hr class="rule" style="margin-block:1.6rem">
           <p class="fineprint">We don't publish a price list, as every move is different. After a first conversation we'll set out the scope and the fee clearly, with no pressure.</p>
         </div>
       </div>
@@ -340,8 +317,7 @@
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="section bg-shell" data-screen-label="FAQ">
+<section class="section bg-sand">
   <div class="wrap">
     <div class="measure reveal">
       <span class="kicker lilac">Good questions</span>
@@ -354,7 +330,7 @@
       </details>
       <details>
         <summary>How is this different from an estate agent? <span class="ic"></span></summary>
-        <div class="ans"><p>An estate agent's job is to sell their own stock, so their focus is the sale. Ours is you: finding the right home and negotiating the best deal on it. We search the entire market (every agency, plus off-market) rather than steering you toward one portfolio.</p></div>
+        <div class="ans"><p>An estate agent's job is to sell their own stock, so their focus is the sale. Ours is you: finding the right home and negotiating the best deal on it. We search the entire market (every agency, plus off-market) rather than steering you towards one portfolio.</p></div>
       </details>
       <details>
         <summary>How does it save me money? <span class="ic"></span></summary>
@@ -376,64 +352,61 @@
   </div>
 </section>
 
-<!-- CTA -->
-<section class="section bg-sea" data-screen-label="How it works CTA">
+<section class="section bg-sea">
   <div class="wrap center measure reveal">
     <h2 style="color:var(--shell)">Ready to take the first step?</h2>
     <p class="lead" style="margin-top:1.2rem; color:var(--on-deep-soft)">Tell us where you are in the journey. The first call is free, and there's no obligation to go further.</p>
     <div class="hero-actions" style="justify-content:center; margin-top:2rem">
-      <a class="btn btn-ochre" href="/contact">Book a free discovery call <span class="arr">→</span></a>
+      <a class="btn btn-ochre" href="contact.html">Book a free discovery call <span class="arr">→</span></a>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="13"></circle><line x1="9" y1="44" x2="55" y2="44"></line><line x1="15" y1="51" x2="49" y2="51"></line><line x1="23" y1="58" x2="41" y2="58"></line></svg><span class="brand-text">Vive Libre<span class="vl-sub">Costa Blanca</span></span></a>
-        <p data-i18n="foot.brand">A personal buyer's agent and relocation partner for international buyers on the Costa Blanca North. Live free.</p>
+        <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="13"></circle><line x1="9" y1="44" x2="55" y2="44"></line><line x1="15" y1="51" x2="49" y2="51"></line><line x1="23" y1="58" x2="41" y2="58"></line></svg><span class="brand-text">Vive Libre<span class="vl-sub">Costa Blanca</span></span></a>
+        <p>A personal buyer's agent and relocation partner for international buyers on the Costa Blanca North. Live free.</p>
       </div>
       <div class="footer-col">
-        <h4 data-i18n="foot.explore">Explore</h4>
+        <h4>Explore</h4>
         <ul>
-          <li><a href="/about" data-i18n="foot.about">About us</a></li>
-          <li><a href="/how-it-works" data-i18n="nav.how">How it works</a></li>
-          <li><a href="/buying-process" data-i18n="nav.process">Buying process</a></li>
-          <li><a href="/how-it-works#buying-safely" data-i18n="nav.reassure">Buying safely</a></li>
-          <li><a href="/how-it-works#rentals" data-i18n="nav.rentals">Rentals &amp; orientation</a></li>
-          <li><a href="/areas" data-i18n="foot.areas">Areas &amp; homes</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a aria-current="page" href="how-it-works.html">How it works</a></li>
+          <li><a href="buying-process.html">Buying process</a></li>
+          <li><a href="how-it-works.html#buying-safely">Buying safely</a></li>
+          <li><a href="how-it-works.html#rentals">Rentals &amp; orientation</a></li>
+          <li><a href="areas.html">Areas &amp; homes</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4 data-i18n="foot.more">More</h4>
+        <h4>More</h4>
         <ul>
-          <li><a href="/resources" data-i18n="nav.resources">Resources</a></li>
-          <li><a href="/contact" data-i18n="foot.contact">Contact</a></li>
-          <li><a href="/privacy" data-i18n="foot.privacy">Privacy &amp; cookies</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy &amp; cookies</a></li>
         </ul>
       </div>
       <div class="footer-col footer-news">
-        <h4 data-i18n="foot.join">Join the community</h4>
-        <p data-i18n="foot.joinText">Occasional notes from the coast: area news, useful guides, and the odd good restaurant.</p>
-        <form class="inline-form" data-newsletter>
-          <input type="email" name="email" placeholder="Your email" aria-label="Your email" data-i18n-attr="placeholder:foot.emailPh;aria-label:foot.emailPh" required />
-          <button class="btn btn-ochre" type="submit" style="padding:0.85em 1.3em" data-i18n="foot.joinBtn">Join</button>
-          <p class="fineprint" style="color:var(--on-deep-soft); width:100%" data-done hidden>Welcome aboard. See you in your inbox.</p>
-        </form>
+        <!-- TODO: the "Join the community" newsletter form was a demo (it stored nothing) and has been removed.
+             Re-add a real sign-up once a mailing list provider is chosen, and name that provider in privacy.html. -->
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:hello@vivelibrespain.com">hello@vivelibrespain.com</a></li>
+          <li>WhatsApp: Jane <a href="https://wa.me/447770447149" target="_blank" rel="noopener">+44 7770 447149</a></li>
+          <li>WhatsApp: Estelle <a href="https://wa.me/34675981829" target="_blank" rel="noopener">+34 675 98 18 29</a></li>
+          <li><a href="contact.html">Book a free discovery call →</a></li>
+        </ul>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Vive Libre · vivelibrespain.com</span>
-      <span data-i18n="foot.tag2">Independent buyer's agent &amp; relocation concierge · Costa Blanca North, Spain</span>
+      <span>Independent buyer's agent &amp; relocation concierge · Costa Blanca North, Spain</span>
     </div>
-    <p class="footer-legal">Vive Libre is a trading name of Chameleon Brands Ltd, registered in England and Wales, company no. 12945712. Registered office: Dragon House, Princes Way, Bridgend Industrial Estate, Bridgend, CF31 3AQ. Part of <a href="https://chameleon-brands.com/">Chameleon Brands</a>.</p>
   </div>
 </footer>
 
-<script src="site.js?v=5"></script>
-<script src="i18n-dict.js?v=6"></script>
-<script src="i18n.js?v=3"></script>
+<script src="site.js?v=6"></script>
 </body>
 </html>

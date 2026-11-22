@@ -699,3 +699,13 @@ input, select, textarea { min-width: 0; max-width: 100%; }
 .footer-legal a:hover { color: var(--shell); }
 .form-error { margin-top: 0.9rem; color: #9b2c1f; text-align: center; }
 .site-footer .form-error { color: #f3b6a8; text-align: left; width: 100%; }
+
+/* ============================================================
+   Review updates (Nov 2026)
+   ============================================================ */
+[hidden] { display: none !important; }
+/* spam honeypot: kept in the form for bots, hidden from people */
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.footer-col ul { padding: 0; }
+.footer-col li { font-size: 0.94rem; }
+.footer-bottom a { text-decoration: underline; text-underline-offset: 2px; }
