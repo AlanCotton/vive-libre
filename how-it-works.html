@@ -44,7 +44,7 @@
 .faq details[open] summary .ic::after { transform: scaleY(0); }
 .faq .ans { padding: 0 0 1.6rem; color: var(--ink-soft); max-width: 70ch; }
 .faq .ans p + p { margin-top: 0.9rem; }
-#buying-safely, #orientation, #value { scroll-margin-top: 72px; }
+#buying-safely, #orientation, #value, #faq { scroll-margin-top: 72px; }
 .tier { background: var(--shell); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.6rem, 3vw, 2.4rem); display: flex; flex-direction: column; height: 100%; }
 .tier.feature-tier { border-color: var(--lilac); box-shadow: var(--shadow-soft); position: relative; }
 .tier.feature-tier::before { content: "Most popular"; position: absolute; top: -1px; right: 1.6rem; transform: translateY(-50%); background: var(--lilac); color: #fff; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4em 0.8em; border-radius: 100px; }
@@ -106,11 +106,84 @@
   <div class="wrap">
     <span class="kicker on-dark reveal">How it works</span>
     <h1 class="display reveal" style="margin-top:1.2rem">One partner, the whole way through.</h1>
-    <p class="lead reveal d1">We guide you from the first daydream to the day you settle in, handling the people, the paperwork and the fine print so you can stay focused on the life you're moving towards.</p>
+    <p class="lead reveal d1">Six steps from first conversation to first morning here. We handle the people, the paperwork and the fine print, so you can stay focused on the life you're moving towards.</p>
   </div>
 </section>
 
-<section class="section bg-sand" id="value">
+<section class="section bg-shell">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">The journey</span>
+    </div>
+    <div class="journey">
+      <div class="step reveal">
+        <div class="step-index"><span class="no">01</span><h3>Pre-sale consultation</h3></div>
+        <div><p>A relaxed, no-obligation conversation. We listen to the dream, the practicalities and the worries, and tell you honestly how we can help and what to expect.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="step-index"><span class="no">02</span><h3>Understanding your requirements</h3></div>
+        <div><p>We build a clear brief together: budget, must-haves, the feeling you're after. We'll challenge assumptions kindly and help you weigh trade-offs you might not have considered: aspect, winter sun, distance to schools and airports.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="step-index"><span class="no">03</span><h3>Orientation</h3></div>
+        <div><p>Get to know the coast before you choose. On an orientation day we drive you through the towns that fit your brief, talk through the trade-offs and introduce you to the people who matter. If you can, come over for two weeks: long enough to see several towns at different times of day, and to go back to the ones you liked.</p>
+        <a class="tlink" href="#orientation" style="margin-top:1rem">About orientation days <span class="arr">→</span></a></div>
+      </div>
+      <div class="step reveal">
+        <div class="step-index"><span class="no">04</span><h3>Curated selection &amp; viewings</h3></div>
+        <div>
+          <p>We search the whole market, including off-market and pre-launch homes, and present a shortlist worth your time. When you visit, viewings are planned around you, with our honest read on each property.</p>
+          <div class="ph has-photo" style="aspect-ratio:16/9; margin-top:1.2rem"><img class="scene" src="https://vivelibrespain.com/images/photos/villa.jpg?v=5" alt="A curated high-end home with pool and sea views"></div>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-index"><span class="no">05</span><h3>Negotiation &amp; purchase support</h3></div>
+        <div><p>We negotiate on your behalf. Our experience gives us the confidence to negotiate firmly, challenge prices and spot opportunities. We coordinate the trusted people who make it safe: lawyer, gestor, notary, bank, and track every document and deadline so nothing stalls and nothing surprises you.</p></div>
+      </div>
+      <div class="step reveal">
+        <div class="step-index"><span class="no">06</span><h3>Settling in</h3></div>
+        <div><p>Keys are the beginning, not the end. Utilities, residency, schools, interiors, the right builder, the social side, and an introduction to a community of people who've made the same move.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-sand" id="faq">
+  <div class="wrap">
+    <div class="measure reveal">
+      <span class="kicker lilac">Good questions</span>
+      <h2 style="margin-top:1.1rem">What a buyer's agent actually does.</h2>
+    </div>
+    <div class="faq reveal" style="margin-top:clamp(1.6rem,3vw,2.5rem)">
+      <details open>
+        <summary>What does a buyer's agent do? <span class="ic"></span></summary>
+        <div class="ans"><p>We work for you, the buyer. We source and secure the right home, save you time and money, negotiate hard on your behalf, and oversee the whole transaction through to completion. On the Costa Blanca we also handle the relocation around it.</p></div>
+      </details>
+      <details>
+        <summary>How is this different from an estate agent? <span class="ic"></span></summary>
+        <div class="ans"><p>An estate agent's job is to sell their own stock, so their focus is the sale. Ours is you: finding the right home and negotiating the best deal on it. We search the entire market (every agency, plus off-market) rather than steering you towards one portfolio.</p></div>
+      </details>
+      <details>
+        <summary>How does it save me money? <span class="ic"></span></summary>
+        <div class="ans"><p>Through expert, dispassionate negotiation; by spotting overpriced or problem properties before you commit; and by avoiding the expensive errors that catch out overseas buyers, from the wrong aspect to paperwork that derails a purchase.</p></div>
+      </details>
+      <details>
+        <summary>What sort of clients do you work with? <span class="ic"></span></summary>
+        <div class="ans"><p>International buyers making a considered move to the Costa Blanca North (relocating families, retirees, holiday-home owners and remote professionals) who value their time and want a trusted partner to handle the detail for them.</p></div>
+      </details>
+      <details>
+        <summary>What's the process to work with you? <span class="ic"></span></summary>
+        <div class="ans"><p>It starts with a free discovery call. If we're a good fit, we agree a brief and a fee, then begin the search. From there we guide you through viewings, negotiation, purchase and settling in, with one point of contact throughout.</p></div>
+      </details>
+      <details>
+        <summary>What can you do that I can't do myself? <span class="ic"></span></summary>
+        <div class="ans"><p>You absolutely could do it yourself, with months of research, a lot of flights, and the risk of learning the local rules the expensive way. We bring the relationships, the market knowledge and the negotiating distance, and we compress the whole thing into a calm, guided experience.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-shell" id="value">
   <div class="wrap">
     <div class="split">
       <div class="reveal">
@@ -138,39 +211,6 @@
   </div>
 </section>
 
-<section class="section bg-shell">
-  <div class="wrap">
-    <div class="reveal">
-      <span class="kicker">The journey</span>
-      <h2 style="margin-top:1.1rem; max-width:20ch">Five steps from first conversation to first morning here.</h2>
-    </div>
-    <div class="journey">
-      <div class="step reveal">
-        <div class="step-index"><span class="no">01</span><h3>Pre-sale consultation</h3></div>
-        <div><p>A relaxed, no-obligation conversation. We listen to the dream, the practicalities and the worries, and tell you honestly how we can help and what to expect.</p></div>
-      </div>
-      <div class="step reveal">
-        <div class="step-index"><span class="no">02</span><h3>Understanding your requirements</h3></div>
-        <div><p>We build a clear brief together: budget, must-haves, the feeling you're after. We'll challenge assumptions kindly and help you weigh trade-offs you might not have considered: aspect, winter sun, distance to schools and airports.</p></div>
-      </div>
-      <div class="step reveal">
-        <div class="step-index"><span class="no">03</span><h3>Curated selection &amp; viewings</h3></div>
-        <div>
-          <p>We search the whole market, including off-market and pre-launch homes, and present a shortlist worth your time. When you visit, viewings are planned around you, with our honest read on each property.</p>
-          <div class="ph has-photo" style="aspect-ratio:16/9; margin-top:1.2rem"><img class="scene" src="https://vivelibrespain.com/images/photos/villa.jpg?v=5" alt="A curated high-end home with pool and sea views"></div>
-        </div>
-      </div>
-      <div class="step reveal">
-        <div class="step-index"><span class="no">04</span><h3>Negotiation &amp; purchase support</h3></div>
-        <div><p>We negotiate on your behalf and coordinate the trusted people who make it safe: lawyer, gestor, notary, bank. We track every document and deadline so nothing stalls and nothing surprises you.</p></div>
-      </div>
-      <div class="step reveal">
-        <div class="step-index"><span class="no">05</span><h3>Settling in</h3></div>
-        <div><p>Keys are the beginning, not the end. Utilities, residency, schools, interiors, the right builder, the social side, and an introduction to a community of people who've made the same move.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="section bg-deep">
   <div class="wrap">
@@ -216,7 +256,7 @@
       <p style="margin-top:1.3rem; color:var(--ink-soft)">Buying abroad means trusting people you've never met, in a language you may not speak, under a legal system you don't know. Here's how we make sure it goes right.</p>
     </div>
     <div class="grid g-4 promise-grid">
-      <div class="feature reveal"><span class="num">01</span><h3>Trusted advisers</h3><p>Every lawyer, broker and specialist we introduce is someone we've worked with and would use ourselves.</p></div>
+      <div class="feature reveal"><span class="num">01</span><h3>Trusted advisers</h3><p>We make sure you're choosing from specialists with a proven track record.</p></div>
       <div class="feature reveal d1"><span class="num">02</span><h3>Independent advice</h3><p>We look at every home with your interests first, and tell you plainly if something isn't right.</p></div>
       <div class="feature reveal d2"><span class="num">03</span><h3>Your money protected</h3><p>Funds move through regulated channels and your lawyer, never in cash.</p></div>
       <div class="feature reveal d3"><span class="num">04</span><h3>Nothing hidden</h3><p>You'll know every cost, every step and every document before you sign.</p></div>
@@ -240,6 +280,9 @@
 <h3>The legal checks we insist on</h3>
 <p>Your lawyer carries out these checks before you commit. We make sure none are skipped.</p>
 <ul class="list-check"><li>The nota simple from the land registry, which confirms ownership and any debts or charges against the property</li><li>The land registry and the catastro match: size, boundaries and buildings</li><li>Planning status: extensions, pools and conversions are legal and registered</li><li>The licence of first occupation, or its equivalent, for new and recently built homes</li><li>No unpaid community fees, IBI or utility bills, which can follow the property</li><li>For rural homes, that the land and buildings are legal and the plot is what you think it is</li></ul>
+<h3>Buying in an established community (urbanización)</h3>
+<p>Many homes on the Costa Blanca sit within an urbanización run by a community of owners (comunidad de propietarios). You share the cost of the roads, gardens, pools and other common areas, so check the community's finances before you commit.</p>
+<ul class="list-check"><li><strong>Cuotas</strong>: the regular community fees, usually charged monthly or quarterly. Ask what they are now and how they have changed over the last few years</li><li><strong>History of service charges</strong>: ask for recent accounts and the minutes (actas) of the last owners' meetings, which show what has been spent and what is planned</li><li><strong>Derramas</strong>: one-off contributions owners must pay for major works, such as a new roof, pool or road. Ask whether any have been agreed or proposed, and who pays if the work is approved before you complete</li><li><strong>Debts</strong>: unpaid community fees can follow the property, so your lawyer should get a certificate from the community confirming the seller is up to date</li><li><strong>Community rules</strong> (estatutos): these can limit things like holiday letting, pets or changes to the outside of the home</li></ul>
 <h3>How the buying process works</h3>
 <ul class="list-check"><li><strong>Reservation</strong>: a small deposit takes the home off the market while your lawyer runs the checks</li><li><strong>Private purchase contract</strong>: often an arras contract, with a deposit (commonly around 10%) and clear terms if either side pulls out</li><li><strong>Completion</strong>: you sign the deed at the notary, pay the balance and receive the keys</li><li><strong>Registration</strong>: your lawyer registers the deed in your name at the land registry</li></ul>
 <p><a href="buying-process.html">See the full buying process, with timings and costs</a></p>
@@ -259,6 +302,7 @@
       <span class="kicker on-dark">The orientation experience</span>
       <h2 style="margin-top:1.1rem; color:var(--shell)">A day made to help you choose with your heart and your head.</h2>
       <p class="lead" style="margin-top:1.2rem; color:var(--on-deep-soft)">Not a property tour, but an introduction to the coast itself. We drive you through the towns that fit your brief, talk through the trade-offs, make the introductions that matter, and pause for a long lunch at a restaurant we love. You leave knowing where you want to be.</p>
+      <p style="margin-top:1.1rem; color:var(--on-deep-soft)">We'd suggest coming over for two weeks if you can: long enough to see several towns at different times of day, and to go back to the ones you liked.</p>
     </div>
     <div class="grid g-2" style="margin-top:clamp(2.5rem,5vw,3.5rem); align-items:stretch">
       <div class="tier feature-tier reveal">
@@ -314,41 +358,6 @@
   </div>
 </section>
 
-
-<section class="section bg-sand">
-  <div class="wrap">
-    <div class="measure reveal">
-      <span class="kicker lilac">Good questions</span>
-      <h2 style="margin-top:1.1rem">What a buyer's agent actually does.</h2>
-    </div>
-    <div class="faq reveal" style="margin-top:clamp(1.6rem,3vw,2.5rem)">
-      <details open>
-        <summary>What does a buyer's agent do? <span class="ic"></span></summary>
-        <div class="ans"><p>We work for you, the buyer. We source and secure the right home, save you time and money, negotiate hard on your behalf, and oversee the whole transaction through to completion. On the Costa Blanca we also handle the relocation around it.</p></div>
-      </details>
-      <details>
-        <summary>How is this different from an estate agent? <span class="ic"></span></summary>
-        <div class="ans"><p>An estate agent's job is to sell their own stock, so their focus is the sale. Ours is you: finding the right home and negotiating the best deal on it. We search the entire market (every agency, plus off-market) rather than steering you towards one portfolio.</p></div>
-      </details>
-      <details>
-        <summary>How does it save me money? <span class="ic"></span></summary>
-        <div class="ans"><p>Through expert, dispassionate negotiation; by spotting overpriced or problem properties before you commit; and by avoiding the expensive errors that catch out overseas buyers, from the wrong aspect to paperwork that derails a purchase.</p></div>
-      </details>
-      <details>
-        <summary>What sort of clients do you work with? <span class="ic"></span></summary>
-        <div class="ans"><p>International buyers making a considered move to the Costa Blanca North (relocating families, retirees, holiday-home owners and remote professionals) who value their time and want a trusted partner to handle the detail for them.</p></div>
-      </details>
-      <details>
-        <summary>What's the process to work with you? <span class="ic"></span></summary>
-        <div class="ans"><p>It starts with a free discovery call. If we're a good fit, we agree a brief and a fee, then begin the search. From there we guide you through viewings, negotiation, purchase and settling in, with one point of contact throughout.</p></div>
-      </details>
-      <details>
-        <summary>What can you do that I can't do myself? <span class="ic"></span></summary>
-        <div class="ans"><p>You absolutely could do it yourself, with months of research, a lot of flights, and the risk of learning the local rules the expensive way. We bring the relationships, the market knowledge and the negotiating distance, and we compress the whole thing into a calm, guided experience.</p></div>
-      </details>
-    </div>
-  </div>
-</section>
 
 <section class="section bg-sea">
   <div class="wrap center measure reveal">
