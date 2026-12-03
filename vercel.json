@@ -14,7 +14,7 @@
     },
     {
       "source": "/rentals",
-      "destination": "/how-it-works#rentals",
+      "destination": "/how-it-works#orientation",
       "permanent": true
     },
     {
@@ -29,7 +29,7 @@
     },
     {
       "source": "/rentals.html",
-      "destination": "/how-it-works#rentals",
+      "destination": "/how-it-works#orientation",
       "permanent": true
     },
     {

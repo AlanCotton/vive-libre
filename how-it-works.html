@@ -21,7 +21,7 @@
 <!-- TODO: self-host Hanken Grotesk (download the woff2 files, add @font-face to styles.css, remove these Google Fonts links and update the Fonts line in privacy.html) -->
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;display=swap" rel="stylesheet">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="styles.css?v=29">
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
 .journey { display: grid; gap: 0; margin-top: clamp(2rem, 4vw, 3rem); }
@@ -44,7 +44,7 @@
 .faq details[open] summary .ic::after { transform: scaleY(0); }
 .faq .ans { padding: 0 0 1.6rem; color: var(--ink-soft); max-width: 70ch; }
 .faq .ans p + p { margin-top: 0.9rem; }
-#buying-safely, #rentals { scroll-margin-top: 72px; }
+#buying-safely, #orientation, #value { scroll-margin-top: 72px; }
 .tier { background: var(--shell); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.6rem, 3vw, 2.4rem); display: flex; flex-direction: column; height: 100%; }
 .tier.feature-tier { border-color: var(--lilac); box-shadow: var(--shadow-soft); position: relative; }
 .tier.feature-tier::before { content: "Most popular"; position: absolute; top: -1px; right: 1.6rem; transform: translateY(-50%); background: var(--lilac); color: #fff; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4em 0.8em; border-radius: 100px; }
@@ -76,8 +76,26 @@
     <nav class="nav-menu">
       <ul class="nav-links">
         <li><a href="about.html">About</a></li>
-        <li><a aria-current="page" href="how-it-works.html">How it works</a></li>
-        <li><a href="areas.html">Areas &amp; homes</a></li>
+        <li><a href="how-it-works.html" aria-current="page">How it works</a></li>
+        <li><a href="how-it-works.html#buying-safely">Buying safely</a></li>
+        <li><a href="buying-process.html">Buying process</a></li>
+        <li><a href="how-it-works.html#orientation">Orientation</a></li>
+        <li class="has-sub"><a href="areas.html">Areas &amp; homes</a><button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show areas and homes"></button>
+          <ul class="sub-menu">
+            <li><a href="areas.html">All areas</a></li>
+            <li><a href="areas-altea.html">Altea</a></li>
+            <li><a href="areas-moraira.html">Moraira</a></li>
+            <li><a href="areas-javea.html">Jávea</a></li>
+            <li><a href="areas-calpe.html">Calpe</a></li>
+            <li><a href="areas-benissa.html">Benissa</a></li>
+            <li><a href="areas-denia.html">Dénia</a></li>
+            <li><a href="areas-albir.html">Albir</a></li>
+            <li><a href="areas-finestrat.html">Finestrat</a></li>
+            <li><a href="areas-la-nucia.html">La Nucía</a></li>
+            <li><a href="areas-villajoyosa.html">Villajoyosa</a></li>
+            <li><a href="listings.html">Example homes</a></li>
+          </ul>
+        </li>
         <li><a class="nav-cta" href="contact.html">Book a call</a></li>
       </ul>
     </nav>
@@ -89,6 +107,34 @@
     <span class="kicker on-dark reveal">How it works</span>
     <h1 class="display reveal" style="margin-top:1.2rem">One partner, the whole way through.</h1>
     <p class="lead reveal d1">We guide you from the first daydream to the day you settle in, handling the people, the paperwork and the fine print so you can stay focused on the life you're moving towards.</p>
+  </div>
+</section>
+
+<section class="section bg-sand" id="value">
+  <div class="wrap">
+    <div class="split">
+      <div class="reveal">
+        <span class="kicker">The value</span>
+        <h2 style="margin-top:1.1rem">A clear fee, and real money saved.</h2>
+        <p style="margin-top:1.3rem; color:var(--ink-soft)">We work on a professional fee, agreed up front. Our focus is one thing only: getting the best possible outcome for you.</p>
+        <p style="margin-top:1.1rem; color:var(--ink-soft)">The negotiation often covers the fee, before you count the months of time, the costly mistakes avoided, and the simple peace of mind.</p>
+        <a class="tlink" href="contact.html" style="margin-top:1.6rem">Discuss your move <span class="arr">→</span></a>
+      </div>
+      <div class="reveal d1">
+        <div class="card" style="padding:2rem">
+          <span class="card-tag">What the fee buys you</span>
+          <ul class="list-check" style="margin-top:1.2rem">
+            <li>Expert negotiation that typically pays for itself</li>
+            <li>Months of your time, given back</li>
+            <li>A market searched in full, not just one agency's stock</li>
+            <li>Costly mistakes seen coming and avoided</li>
+            <li>A trusted team assembled around you</li>
+          </ul>
+          <hr class="rule" style="margin-block:1.6rem">
+          <p class="fineprint">We don't publish a price list, as every move is different. After a first conversation we'll set out the scope and the fee clearly, with no pressure.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -206,29 +252,8 @@
 </div>
 </section>
 
-<section class="section bg-sand" id="rentals">
-  <div class="wrap">
-    <div class="measure reveal" style="margin-bottom:clamp(2.5rem,5vw,3.5rem)">
-      <span class="kicker">Rentals &amp; orientation</span>
-      <h2 style="margin-top:1.1rem">Try the life on, before you buy it.</h2>
-      <p style="margin-top:1.3rem; color:var(--ink-soft)">The biggest mistake we see is buying somewhere on the strength of a holiday. Two gentler ways to begin: live here for a season, or spend a guided day discovering where you truly belong.</p>
-    </div>
-    <div class="split">
-      <div class="reveal">
-        <span class="kicker">Seasonal rentals</span>
-        <h3 style="margin-top:1.1rem; font-size:clamp(1.6rem,2.6vw,2.2rem)">Live here for a season first.</h3>
-        <p style="margin-top:1.3rem; color:var(--ink-soft)">We recommend renting in the area for a season before you buy. A winter here teaches you more than a dozen summer viewings: which valley keeps its sun, which town comes alive off-season, which commute you can actually live with.</p>
-        <p style="margin-top:1.1rem; color:var(--ink-soft)">We help you find a quality rental in the right spot and introduce you to daily life, so your eventual purchase is made with confidence, not a leap of faith.</p>
-        <a class="tlink" href="contact.html" style="margin-top:1.6rem">Ask about rentals <span class="arr">→</span></a>
-      </div>
-      <div class="reveal d1">
-        <div class="ph has-photo" style="aspect-ratio:4/5"><img class="scene" src="https://vivelibrespain.com/images/photos/seasonal.jpg" alt="The bay of Altea at sunset"></div>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="section bg-deep">
+<section class="section bg-deep" id="orientation">
   <div class="wrap">
     <div class="measure reveal">
       <span class="kicker on-dark">The orientation experience</span>
@@ -289,33 +314,6 @@
   </div>
 </section>
 
-<section class="section bg-sand">
-  <div class="wrap">
-    <div class="split">
-      <div class="reveal">
-        <span class="kicker">The value</span>
-        <h2 style="margin-top:1.1rem">A clear fee, and real money saved.</h2>
-        <p style="margin-top:1.3rem; color:var(--ink-soft)">We work on a professional fee, agreed up front. Our focus is one thing only: getting the best possible outcome for you.</p>
-        <p style="margin-top:1.1rem; color:var(--ink-soft)">The negotiation often covers the fee, before you count the months of time, the costly mistakes avoided, and the simple peace of mind.</p>
-        <a class="tlink" href="contact.html" style="margin-top:1.6rem">Discuss your move <span class="arr">→</span></a>
-      </div>
-      <div class="reveal d1">
-        <div class="card" style="padding:2rem">
-          <span class="card-tag">What the fee buys you</span>
-          <ul class="list-check" style="margin-top:1.2rem">
-            <li>Expert negotiation that typically pays for itself</li>
-            <li>Months of your time, given back</li>
-            <li>A market searched in full, not just one agency's stock</li>
-            <li>Costly mistakes seen coming and avoided</li>
-            <li>A trusted team assembled around you</li>
-          </ul>
-          <hr class="rule" style="margin-block:1.6rem">
-          <p class="fineprint">We don't publish a price list, as every move is different. After a first conversation we'll set out the scope and the fee clearly, with no pressure.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="section bg-sand">
   <div class="wrap">
@@ -376,7 +374,7 @@
           <li><a aria-current="page" href="how-it-works.html">How it works</a></li>
           <li><a href="buying-process.html">Buying process</a></li>
           <li><a href="how-it-works.html#buying-safely">Buying safely</a></li>
-          <li><a href="how-it-works.html#rentals">Rentals &amp; orientation</a></li>
+          <li><a href="how-it-works.html#orientation">Orientation</a></li>
           <li><a href="areas.html">Areas &amp; homes</a></li>
         </ul>
       </div>
@@ -407,6 +405,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=6"></script>
+<script src="site.js?v=7"></script>
 </body>
 </html>

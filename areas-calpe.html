@@ -21,7 +21,7 @@
 <!-- TODO: self-host Hanken Grotesk (download the woff2 files, add @font-face to styles.css, remove these Google Fonts links and update the Fonts line in privacy.html) -->
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;display=swap" rel="stylesheet">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=28">
+<link rel="stylesheet" href="styles.css?v=29">
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
 .article-meta { display: flex; gap: 0.7rem; align-items: center; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 0.6rem; }
@@ -49,7 +49,25 @@
       <ul class="nav-links">
         <li><a href="about.html">About</a></li>
         <li><a href="how-it-works.html">How it works</a></li>
-        <li><a aria-current="page" href="areas.html">Areas &amp; homes</a></li>
+        <li><a href="how-it-works.html#buying-safely">Buying safely</a></li>
+        <li><a href="buying-process.html">Buying process</a></li>
+        <li><a href="how-it-works.html#orientation">Orientation</a></li>
+        <li class="has-sub"><a href="areas.html" aria-current="page">Areas &amp; homes</a><button class="sub-toggle" type="button" aria-expanded="false" aria-label="Show areas and homes"></button>
+          <ul class="sub-menu">
+            <li><a href="areas.html">All areas</a></li>
+            <li><a href="areas-altea.html">Altea</a></li>
+            <li><a href="areas-moraira.html">Moraira</a></li>
+            <li><a href="areas-javea.html">Jávea</a></li>
+            <li><a href="areas-calpe.html" aria-current="page">Calpe</a></li>
+            <li><a href="areas-benissa.html">Benissa</a></li>
+            <li><a href="areas-denia.html">Dénia</a></li>
+            <li><a href="areas-albir.html">Albir</a></li>
+            <li><a href="areas-finestrat.html">Finestrat</a></li>
+            <li><a href="areas-la-nucia.html">La Nucía</a></li>
+            <li><a href="areas-villajoyosa.html">Villajoyosa</a></li>
+            <li><a href="listings.html">Example homes</a></li>
+          </ul>
+        </li>
         <li><a class="nav-cta" href="contact.html">Book a call</a></li>
       </ul>
     </nav>
@@ -68,7 +86,7 @@
 <div class="wrap">
 <div class="ph has-photo guide-img reveal"><img class="scene" src="https://vivelibrespain.com/images/photos/calpe.jpg?v=5" alt="Calpe beach and the Peñón de Ifach"></div>
 <article class="guide reveal">
-<p style="margin-top:0"><a href="how-it-works.html#rentals">Rentals &amp; orientation</a> · <a href="areas.html#homes">Example homes</a> · <a href="areas.html">All areas</a></p>
+<p style="margin-top:0"><a href="how-it-works.html#orientation">Orientation</a> · <a href="areas.html#homes">Example homes</a> · <a href="areas.html">All areas</a></p>
 </article>
 </div>
 </section>
@@ -94,7 +112,7 @@
           <li><a href="how-it-works.html">How it works</a></li>
           <li><a href="buying-process.html">Buying process</a></li>
           <li><a href="how-it-works.html#buying-safely">Buying safely</a></li>
-          <li><a href="how-it-works.html#rentals">Rentals &amp; orientation</a></li>
+          <li><a href="how-it-works.html#orientation">Orientation</a></li>
           <li><a aria-current="page" href="areas.html">Areas &amp; homes</a></li>
         </ul>
       </div>
@@ -125,6 +143,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=6"></script>
+<script src="site.js?v=7"></script>
 </body>
 </html>
