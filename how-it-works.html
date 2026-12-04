@@ -47,7 +47,6 @@
 #buying-safely, #orientation, #value, #faq { scroll-margin-top: 72px; }
 .tier { background: var(--shell); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.6rem, 3vw, 2.4rem); display: flex; flex-direction: column; height: 100%; }
 .tier.feature-tier { border-color: var(--lilac); box-shadow: var(--shadow-soft); position: relative; }
-.tier.feature-tier::before { content: "Most popular"; position: absolute; top: -1px; right: 1.6rem; transform: translateY(-50%); background: var(--lilac); color: #fff; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4em 0.8em; border-radius: 100px; }
 .tier h3 { font-size: 1.7rem; }
 .tier .sub { color: var(--ink-mute); font-size: 0.95rem; margin-top: 0.3rem; }
 .tier .list-check { margin-top: 1.4rem; margin-bottom: 1.6rem; }
@@ -403,7 +402,7 @@
       <p class="lead" style="margin-top:1.2rem; color:var(--on-deep-soft)">Not a property tour, but an introduction to the coast itself. We drive you through the towns that fit your brief, talk through the trade-offs, make the introductions that matter, and pause for a long lunch at a restaurant we love. You leave knowing where you want to be.</p>
       <p style="margin-top:1.1rem; color:var(--on-deep-soft)">We'd suggest coming over for two weeks if you can: long enough to see several towns at different times of day, and to go back to the ones you liked.</p>
     </div>
-    <div class="grid g-2" style="margin-top:clamp(2.5rem,5vw,3.5rem); align-items:stretch">
+    <div style="margin-top:clamp(2.5rem,5vw,3.5rem); max-width:640px">
       <div class="tier feature-tier reveal">
         <span class="card-tag" style="color:var(--lilac-deep)">Private</span>
         <h3>The private day</h3>
@@ -416,19 +415,6 @@
           <li>Optionally extended with a 5-star partner hotel stay for a wider search</li>
         </ul>
         <a class="btn btn-lilac" href="/contact">Enquire about a private day <span class="arr">→</span></a>
-      </div>
-      <div class="tier reveal d1">
-        <span class="card-tag" style="color:var(--ochre)">Small group</span>
-        <h3>The group package</h3>
-        <p class="sub">A handful of like-minded buyers</p>
-        <ul class="list-check">
-          <li>A curated route across the headline towns</li>
-          <li>Shared insight and good company</li>
-          <li>Key local introductions</li>
-          <li>A relaxed group lunch included</li>
-          <li>A lower-cost way to get your bearings</li>
-        </ul>
-        <a class="btn btn-ghost" href="/contact">Join a group day <span class="arr">→</span></a>
       </div>
     </div>
     <p class="fineprint reveal" style="color:var(--on-deep-soft); margin-top:1.6rem">Orientation fees can be credited towards our buyer's agent service if you go on to purchase with us. We'll explain everything on your discovery call.</p>
