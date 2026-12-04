@@ -758,3 +758,16 @@ input, select, textarea { min-width: 0; max-width: 100%; }
   .sub-menu a { font-family: var(--sans, inherit); font-size: 1.05rem !important; color: var(--shell) !important; padding: 0.3rem 0; letter-spacing: 0; }
   .sub-menu a:hover { background: none; }
 }
+
+/* FAQ accordion (shared: how it works, guides, area pages) */
+.faq { border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem; font-family: var(--serif); font-size: clamp(1.25rem, 2.2vw, 1.7rem); color: var(--ink); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .ic { flex: 0 0 auto; width: 26px; height: 26px; position: relative; transition: transform .4s var(--ease); }
+.faq summary .ic::before, .faq summary .ic::after { content: ""; position: absolute; background: var(--ochre); }
+.faq summary .ic::before { top: 12px; left: 3px; right: 3px; height: 1.5px; }
+.faq summary .ic::after { left: 12px; top: 3px; bottom: 3px; width: 1.5px; transition: transform .4s var(--ease); }
+.faq details[open] summary .ic::after { transform: scaleY(0); }
+.faq .ans { padding: 0 0 1.6rem; color: var(--ink-soft); max-width: 70ch; }
+.faq .ans p + p { margin-top: 0.9rem; }
