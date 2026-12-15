@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=30">
+<title>Team: Tom and Clare | Vive Libre</title>
+<style>
+.sample-bar { background: #fff4d6; color: #5a4300; font-size: 0.85rem; text-align: center; padding: 0.5rem var(--pad); position: relative; z-index: 60; }
+.portal-head { padding-top: 120px; }
+.portal-head .meta { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin-top: 1rem; color: #134c56; font-size: 0.92rem; }
+.portal-head .meta strong { color: #0c3a43; }
+.signout { margin-left: auto; font-weight: 600; color: #0c3a43; text-decoration: underline; text-underline-offset: 3px; }
+.p-nav { position: sticky; top: 72px; z-index: 20; background: var(--shell); border-bottom: 1px solid var(--line); }
+.p-nav ul { list-style: none; padding: 0; display: flex; gap: 1.4rem; overflow-x: auto; padding-block: 0.8rem; font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
+.p-nav a { color: var(--sea); }
+.p-section { padding-block: clamp(2.6rem, 5vw, 4rem); border-bottom: 1px solid var(--line); scroll-margin-top: 130px; }
+.p-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.4rem; }
+.p-section .sub { color: var(--ink-soft); margin-bottom: 1.6rem; max-width: 60ch; }
+.stages { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.8rem; }
+.stage { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; background: #fff; }
+.stage .n { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-mute); }
+.stage h3 { font-size: 1.05rem; margin: 0.3rem 0; }
+.stage p { font-size: 0.86rem; color: var(--ink-soft); }
+.stage.done { background: var(--foam); }
+.stage.done .n::after { content: " · Done"; color: var(--sea); }
+.stage.now { border: 2px solid var(--sea); }
+.stage.now .n::after { content: " · Now"; color: var(--sea); }
+@media (max-width: 860px) { .stages { grid-template-columns: 1fr; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.4rem, 4vw, 3rem); }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+.tasks { list-style: none; padding: 0; }
+.tasks li { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.75rem 0; border-top: 1px solid var(--line); font-size: 0.96rem; }
+.tasks li:last-child { border-bottom: 1px solid var(--line); }
+.tick { flex: 0 0 1.4rem; height: 1.4rem; border-radius: 50%; border: 1.5px solid var(--ink-mute); display: grid; place-items: center; font-size: 0.8rem; margin-top: 0.15rem; }
+.tasks li.done .tick { background: var(--sea); border-color: var(--sea); color: #fff; }
+.tasks li.done .what { color: var(--ink-mute); }
+.tasks .when { display: block; font-size: 0.82rem; color: var(--ink-mute); }
+.pill { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.25em 0.7em; border-radius: 100px; background: var(--foam); color: var(--sea); }
+.pill.warm { background: #fff4d6; color: #6b5000; }
+.pill.off { background: #eef1f3; color: var(--ink-mute); }
+.homes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+.home { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.home img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.home .body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.home h3 { font-size: 1.1rem; }
+.home .facts { font-size: 0.86rem; color: var(--ink-soft); }
+.home .price { font-weight: 700; }
+.home .note { font-size: 0.9rem; color: var(--ink-soft); border-left: 3px solid var(--tide); padding-left: 0.7rem; }
+.home.passed { opacity: 0.6; }
+table.plan { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+table.plan th, table.plan td { text-align: left; padding: 0.75rem 0.6rem; border-top: 1px solid var(--line); vertical-align: top; }
+table.plan th { font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-mute); }
+table.plan td:first-child { white-space: nowrap; font-weight: 600; }
+@media (max-width: 600px) { table.plan, table.plan tbody, table.plan tr, table.plan td { display: block; } table.plan thead { display: none; } table.plan td { border: 0; padding: 0.2rem 0; } table.plan tr { border-top: 1px solid var(--line); padding: 0.7rem 0; } }
+.docs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.8rem; }
+.docs a { display: block; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; font-weight: 600; color: var(--ink); }
+.docs a span { display: block; font-weight: 400; font-size: 0.84rem; color: var(--ink-mute); }
+.docs a:hover { border-color: var(--sea); }
+.team { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.person { display: flex; gap: 0.9rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem; }
+.person img, .person .initials { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: 0 0 64px; }
+.person .initials { background: var(--foam); display: grid; place-items: center; font-weight: 700; color: var(--sea); }
+.person h3 { font-size: 1rem; }
+.person p { font-size: 0.86rem; color: var(--ink-soft); line-height: 1.45; }
+.person a { color: var(--sea); font-weight: 600; }
+
+.portal-head.hero-bg { background: linear-gradient(90deg, rgba(237,247,252,0.97) 0%, rgba(237,247,252,0.9) 50%, rgba(237,247,252,0.25) 100%), url(/images/photos/hero.jpg) center / cover no-repeat; }
+.portal-head .meta a:not(.signout) { font-weight: 600; color: var(--sea); }
+.wa-wrap, .wa-float { display: none !important; }
+.team-bar { background: #0E3445; color: #EDF7FC; font-size: 0.85rem; text-align: center; padding: 0.5rem var(--pad); position: relative; z-index: 60; }
+.team-bar a { color: #B9E2F5; font-weight: 600; }
+.step { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem 0.6rem; margin-bottom: 1rem; }
+.step h3 { font-size: 1.1rem; display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; }
+.step .tasks li { font-size: 0.93rem; padding: 0.55rem 0; }
+.step .tasks li:last-child { border-bottom: 0; }
+.done-when { font-size: 0.88rem; background: var(--shell); border-left: 3px solid var(--tide); padding: 0.55rem 0.8rem; margin: 0.4rem 0 0.6rem; border-radius: 0 var(--radius) var(--radius) 0; }
+.group { margin-top: 2rem; }
+.group > h3 { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 0.8rem; }
+table.rec { width: 100%; border-collapse: collapse; font-size: 0.93rem; background: #fff; }
+table.rec th, table.rec td { text-align: left; padding: 0.65rem 0.7rem; border: 1px solid var(--line); vertical-align: top; }
+table.rec th { background: var(--shell); font-weight: 600; width: 32%; }
+table.rec thead th { width: auto; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-mute); }
+.blank { color: var(--ink-mute); font-style: italic; }
+.checkgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.log li { padding: 0.6rem 0; border-top: 1px solid var(--line); font-size: 0.93rem; list-style: none; }
+.log { padding: 0; }
+.log .when { font-weight: 600; margin-right: 0.5rem; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="horizonGrad" x1="6" y1="10" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4FA6D6"></stop><stop offset="0.52" stop-color="#74CEC9"></stop><stop offset="1" stop-color="#A6D8EC"></stop></linearGradient></defs></svg>
+<div class="team-bar">Team only: Jane and Estelle. The client never sees this page. · <a href="/portal/team">All clients</a> · <a href="/portal/sample">Client's own page</a></div>
+<header class="site-header solid">
+  <div class="nav-inner">
+    <a aria-label="Vive Libre home" class="brand" href="/"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="13"></circle><line x1="9" y1="44" x2="55" y2="44"></line><line x1="15" y1="51" x2="49" y2="51"></line><line x1="23" y1="58" x2="41" y2="58"></line></svg><span class="brand-text">Vive Libre<span class="vl-sub">Costa Blanca</span></span></a>
+  </div>
+</header>
+
+<section class="page-hero on-sea portal-head hero-bg">
+  <div class="wrap">
+    <span class="kicker">Team page · Sample client</span>
+    <h1 class="display" style="margin-top:0.9rem">Tom and Clare</h1>
+    <p class="lead">Our private record for this client: the full checklist, our notes and everyone involved. Update it at every step, alongside their own page.</p>
+    <div class="meta">
+      <span>Client stage: <strong>2. Finding the right home</strong></span>
+      <span>Lead: <strong>Jane</strong></span>
+      <span>Last updated: <strong>15 December 2026</strong></span>
+      <a href="/portal/team">All clients</a>
+      <a href="/portal/sample">Their page</a>
+      <a class="signout" href="/portal/team/logout">Sign out</a>
+    </div>
+  </div>
+</section>
+
+<nav class="p-nav" aria-label="Team page sections">
+  <div class="wrap">
+    <ul>
+      <li><a href="#process">Checklist</a></li>
+      <li><a href="#record">Client record</a></li>
+      <li><a href="#discovery">Discovery call</a></li>
+      <li><a href="#early-checks">Early checks</a></li>
+      <li><a href="#contacts">Contacts</a></li>
+      <li><a href="#purchase-checks">Purchase checks</a></li>
+      <li><a href="#notes">Notes</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <section class="p-section" id="process">
+    <div class="wrap">
+      <h2>Checklist</h2>
+      <p class="sub">Our 11 steps, grouped under the five stages the client sees. A step is finished only when its "done when" test is met.</p>
+      <div class="group"><h3>Client stage 1: Getting ready</h3><div class="step"><h3>1. New enquiry <span class="pill">Done</span></h3><ul class="tasks"><li class="done"><span class="tick">✓</span><span class="what">Enquiry logged in HubSpot, tagged Vive Libre<span class="when">Website form, 18 November</span></span></li><li class="done"><span class="tick">✓</span><span class="what">Lead owner set: Jane</span></li><li class="done"><span class="tick">✓</span><span class="what">Replied within one working day, with times for a 20–30 minute discovery call<span class="when">19 November</span></span></li><li class="done"><span class="tick">✓</span><span class="what">Source recorded: website</span></li></ul><p class="done-when"><strong>Done when:</strong> a discovery call is booked.</p></div><div class="step"><h3>2. Discovery call <span class="pill">Done</span></h3><ul class="tasks"><li class="done"><span class="tick">✓</span><span class="what">Timeline, budget band, areas, household, reasons for moving and worries noted<span class="when">21 November</span></span></li><li class="done"><span class="tick">✓</span><span class="what">Fit checked: Costa Blanca North, budget, realistic timeline</span></li><li class="done"><span class="tick">✓</span><span class="what">Explained how we work, what is included and the fee</span></li><li class="done"><span class="tick">✓</span><span class="what">Next step agreed: proposal, then orientation day</span></li><li class="done"><span class="tick">✓</span><span class="what">Every point in the discovery call checklist covered, with website guide links sent<span class="when">See the discovery call notes below</span></span></li></ul><p class="done-when"><strong>Done when:</strong> the client asks for a proposal, books orientation, or is marked "not now" with a follow-up date.</p></div><div class="step"><h3>3. Engagement and brief <span class="pill">Done</span></h3><ul class="tasks"><li class="done"><span class="tick">✓</span><span class="what">Proposal sent: scope and fee<span class="when">24 November</span></span></li><li class="done"><span class="tick">✓</span><span class="what">Client Instruction signed<span class="when">28 November</span></span></li><li class="done"><span class="tick">✓</span><span class="what">Identity checks done and copies filed in their private Drive folder (Law 10/2010)<span class="when">29 November</span></span></li><li class="done"><span class="tick">✓</span><span class="what">Written brief agreed<span class="when">26 November (vision form)</span></span></li><li class="done"><span class="tick">✓</span><span class="what">Get-ready list sent: NIE, Spanish bank account, mortgage agreement in principle</span></li><li class="done"><span class="tick">✓</span><span class="what">Fee invoiced as agreed<span class="when">28 November</span></span></li></ul><p class="done-when"><strong>Done when:</strong> agreement signed and brief agreed.</p></div></div><div class="group"><h3>Client stage 2: Finding the right home</h3><div class="step"><h3>4. Orientation <span class="pill warm">Now</span></h3><p class="sub" style="margin-bottom:0.4rem">A private, tailored day: the coast, not a property tour.</p><ul class="tasks"><li class="done"><span class="tick">✓</span><span class="what">Dates agreed: 12–16 January</span></li><li><span class="tick"></span><span class="what">Route built around the brief: Moraira, Benissa coast and Teulada<span class="when">By 20 December</span></span></li><li><span class="tick"></span><span class="what">Restaurant booked for lunch on 13 January</span></li><li><span class="tick"></span><span class="what">Partner hotel stay arranged in Moraira<span class="when">By 20 December</span></span></li><li><span class="tick"></span><span class="what">Local introductions lined up</span></li><li><span class="tick"></span><span class="what">Orientation fee invoiced; credited against our fee if they buy with us</span></li><li><span class="tick"></span><span class="what">Brief updated after the day: towns in, towns out</span></li><li><span class="tick"></span><span class="what">Client record updated: dates, hotel, restaurant and route</span></li></ul><p class="done-when"><strong>Done when:</strong> the client chooses their target areas.</p></div><div class="step"><h3>5. Search and viewings <span class="pill warm">Now</span></h3><ul class="tasks"><li class="done"><span class="tick">✓</span><span class="what">Whole market searched: every agency plus off-market and pre-launch homes<span class="when">1–12 December</span></span></li><li class="done"><span class="tick">✓</span><span class="what">Same home checked across agencies for the best listed price</span></li><li class="done"><span class="tick">✓</span><span class="what">Shortlisted homes previewed by us before the client sees them<span class="when">14 homes previewed</span></span></li><li class="done"><span class="tick">✓</span><span class="what">Shortlist sent with our honest read on each<span class="when">13 December</span></span></li><li><span class="tick"></span><span class="what">Viewing trip planned; viewings booked with agents <span class="pill warm">Waiting on client</span></span></li><li><span class="tick"></span><span class="what">Viewing day sheet filled in for each viewing day</span></li><li><span class="tick"></span><span class="what">Early purchase checks asked of the agent and vendor for every shortlisted home <span class="pill warm">In progress</span><span class="when">See the table below</span></span></li><li><span class="tick"></span><span class="what">Client record updated with viewings booked</span></li></ul><p class="done-when"><strong>Done when:</strong> the client picks a home to offer on.</p></div></div><div class="group"><h3>Client stage 3: Agreeing the purchase</h3><div class="step"><h3>6. Offer and negotiation </h3><ul class="tasks"><li><span class="tick"></span><span class="what">Comparable prices and the seller's position researched</span></li><li><span class="tick"></span><span class="what">Offer strategy agreed with the client</span></li><li><span class="tick"></span><span class="what">Negotiated: price, what's included, completion date</span></li><li><span class="tick"></span><span class="what">Agreed terms confirmed to the client in writing</span></li></ul><p class="done-when"><strong>Done when:</strong> price and terms agreed with the seller.</p></div><div class="step"><h3>7. Reservation, checks and survey </h3><ul class="tasks"><li class="done"><span class="tick">✓</span><span class="what">Client's own independent lawyer appointed (never the seller's)<span class="when">4 December</span></span></li><li><span class="tick"></span><span class="what">Reservation deposit paid into the lawyer's client account, never cash; refund terms in writing</span></li><li><span class="tick"></span><span class="what">Lawyer's checks tracked (see Purchase checks)</span></li><li><span class="tick"></span><span class="what">Survey booked, especially for an older villa</span></li><li><span class="tick"></span><span class="what">Mortgage valuation and offer tracked, if needed</span></li></ul><p class="done-when"><strong>Done when:</strong> the lawyer confirms the checks are clear.</p></div><div class="step"><h3>8. Private purchase contract (arras) </h3><ul class="tasks"><li><span class="tick"></span><span class="what">Contract reviewed by the client's lawyer: price, inclusions, completion date, arras terms</span></li><li><span class="tick"></span><span class="what">Deposit paid, usually 10% less the reservation</span></li><li><span class="tick"></span><span class="what">Completion date in the diary; power of attorney if the client can't attend</span></li><li><span class="tick"></span><span class="what">Funds for completion and costs (11–14% on top) planned with bank or currency specialist</span></li></ul><p class="done-when"><strong>Done when:</strong> contract signed and deposit paid.</p></div></div><div class="group"><h3>Client stage 4: Completion</h3><div class="step"><h3>9. Completion at the notary </h3><ul class="tasks"><li><span class="tick"></span><span class="what">Final walk-through before signing</span></li><li><span class="tick"></span><span class="what">Escritura signed at the notary; balance paid by bank draft or transfer</span></li><li><span class="tick"></span><span class="what">Keys handed over</span></li><li><span class="tick"></span><span class="what">3% retention handled by the lawyer if the seller is non-resident</span></li></ul><p class="done-when"><strong>Done when:</strong> the client has the keys.</p></div></div><div class="group"><h3>Client stage 5: Settling in</h3><div class="step"><h3>10. Settling in </h3><ul class="tasks"><li><span class="tick"></span><span class="what">Purchase taxes paid by the lawyer within a month; deed registered</span></li><li><span class="tick"></span><span class="what">Electricity, water, internet and insurance moved into the client's name</span></li><li><span class="tick"></span><span class="what">IBI and community fees on direct debit</span></li><li><span class="tick"></span><span class="what">Introductions as needed: gestor, builders, interiors, gardeners, schools, health and insurance, driving licence, residency</span></li><li><span class="tick"></span><span class="what">Community introductions</span></li><li><span class="tick"></span><span class="what">Driving licence and transport followed up (first raised at the discovery call)</span></li></ul><p class="done-when"><strong>Done when:</strong> the client says they are settled.</p></div><div class="step"><h3>11. Aftercare </h3><ul class="tasks"><li><span class="tick"></span><span class="what">Check-in call about a month after keys, and again at three months</span></li><li><span class="tick"></span><span class="what">Testimonial requested (clients living in Spain only)</span></li><li><span class="tick"></span><span class="what">Permission asked to give their name as a referee</span></li><li><span class="tick"></span><span class="what">Referrals asked for</span></li><li><span class="tick"></span><span class="what">Added to the community list for events and introductions</span></li><li><span class="tick"></span><span class="what">Welcome home card on the day they move in</span></li><li><span class="tick"></span><span class="what">Welcome gift, for example a spa voucher at Villa Gadea (to agree as part of the hotel partnership)</span></li><li><span class="tick"></span><span class="what">Our recommended places sent: restaurants, theatre, art, walks and days out</span></li></ul><p class="done-when"><strong>Done when:</strong> aftercare calls done and testimonial asked for.</p></div></div>
+    </div>
+  </section>
+
+  <section class="p-section bg-sand" id="record">
+    <div class="wrap">
+      <h2>Client record</h2>
+      <p class="sub">Kept up to date at every stage, so either of us can pick up the file.</p>
+      <table class="rec"><tr><th>Lead</th><td>Jane (Estelle covers viewings)</td></tr><tr><th>Arrival and departure</th><td>Mon 12 January to Fri 16 January</td></tr><tr><th>Hotel booked</th><td><span class="blank">To add</span> (partner hotel in Moraira)</td></tr><tr><th>Orientation date and route</th><td>Tue 13 January: Moraira, Benissa coast and Teulada</td></tr><tr><th>Restaurants booked</th><td><span class="blank">To add</span></td></tr><tr><th>Viewings booked</th><td>Wed 14 Jan: Benissa coast villa 10am, Moraira contemporary 12 noon. Thu 15 Jan: Altea Hills villa 11am (agents to confirm)</td></tr><tr><th>Questions asked, and our answers</th><td>Can they let the home in summer? Depends on the licencia turística and community rules: checking for each shortlisted home.</td></tr><tr><th>Decisions and next step</th><td>Waiting for their thoughts on the shortlist before booking viewings.</td></tr></table>
+    </div>
+  </section>
+
+  <section class="p-section" id="discovery">
+    <div class="wrap">
+      <h2>Discovery call notes</h2>
+      <p class="sub">Every point covered on the call, with the matching website guide sent afterwards.</p>
+      <table class="rec"><tr><th>Budget and funding</th><td>Cash from the sale of their Surrey home; sale agreed, completing February. Budget up to €1.6m.</td></tr><tr><th>Residency and visas</th><td>UK nationals. Considering the non-lucrative visa; not yet taken advice. Visa guide sent.</td></tr><tr><th>Cross-border tax</th><td>Have a UK adviser; no Spanish adviser yet. Offered an introduction. Tax guide sent.</td></tr><tr><th>Healthcare</th><td>Private cover at first. No ongoing needs mentioned.</td></tr><tr><th>Driving</th><td>Will keep one car. Licence exchange explained.</td></tr><tr><th>Transport</th><td>Fly back about four times a year; want under an hour to Alicante airport.</td></tr><tr><th>Schools</th><td>Not needed.</td></tr><tr><th>Pets</th><td>One dog: pet passport and travel explained.</td></tr><tr><th>Use of the home</th><td>Full-time. May let it for a few weeks in summer. Holiday lets guide sent.</td></tr><tr><th>Total cost of buying</th><td>Explained 11–14% on top of the price. Costs guide sent.</td></tr></table>
+    </div>
+  </section>
+
+  <section class="p-section bg-sand" id="early-checks">
+    <div class="wrap">
+      <h2>Early purchase checks</h2>
+      <p class="sub">Asked of the agent and vendor for every shortlisted home, before any offer. Pass the answers to the lawyer to verify.</p>
+      <div style="overflow-x:auto"><table class="rec"><thead><tr><th>Home</th><th>Status</th><th>Planned nearby</th><th>Holiday letting</th><th>Other points</th></tr></thead><tbody><tr><td>Sea-view villa, Benissa coast</td><td>Asked agent 13 Dec</td><td>No plans next door known</td><td>No licence; community allows letting</td><td>Kitchen dated. Pool extension: check it is on the catastro</td></tr><tr><td>Contemporary home, Moraira</td><td>Answers received</td><td>Plot behind is building land: ask town hall</td><td>Has a licence</td><td>Seller relocating; open to offers</td></tr><tr><td>Villa in a gated community, Altea Hills</td><td>Waiting on owner</td><td>Checking minutes for planned works</td><td>Community rules ban short lets</td><td>High community fees; ask about derramas</td></tr><tr><td>Penthouse, Calpe</td><td>Not needed</td><td></td><td></td><td>Ruled out: too close to the main road</td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="p-section" id="contacts">
+    <div class="wrap">
+      <h2>Purchase contacts</h2>
+      <p class="sub">Everyone involved in this purchase.</p>
+      <div style="overflow-x:auto"><table class="rec"><thead><tr><th>Role</th><th>Name and firm</th><th>Phone</th><th>Email</th><th>Notes</th></tr></thead><tbody><tr><td>Client's lawyer</td><td>[Name], [firm]</td><td></td><td></td><td></td></tr><tr><td>Notary</td><td><span class="blank">To add</span></td><td></td><td></td><td></td></tr><tr><td>Bank or mortgage broker</td><td><span class="blank">To add</span></td><td></td><td></td><td></td></tr><tr><td>Surveyor</td><td><span class="blank">To add</span></td><td></td><td></td><td></td></tr><tr><td>Selling agent(s)</td><td><span class="blank">To add</span></td><td></td><td></td><td></td></tr><tr><td>Seller's lawyer</td><td><span class="blank">To add</span></td><td></td><td></td><td></td></tr><tr><td>Gestor</td><td><span class="blank">To add</span></td><td></td><td></td><td></td></tr><tr><td>Currency broker</td><td><span class="blank">To add</span></td><td></td><td></td><td></td></tr><tr><td>Tax adviser (UK)</td><td><span class="blank">To add</span></td><td></td><td></td><td></td></tr><tr><td>Insurance broker</td><td><span class="blank">To add</span></td><td></td><td></td><td></td></tr></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="p-section bg-sand" id="purchase-checks">
+    <div class="wrap">
+      <h2>Purchase checks</h2>
+      <p class="sub">The client's own lawyer carries these out; we make sure none is skipped.</p>
+      <div class="checkgrid">
+<div class="step"><h3>Legal checks</h3><ul class="tasks"><li><span class="tick"></span><span class="what">Nota simple: ownership and any debts or charges</span></li><li><span class="tick"></span><span class="what">Land registry and catastro match: size, boundaries, buildings</span></li><li><span class="tick"></span><span class="what">Pools, extensions and conversions are legal and registered</span></li><li><span class="tick"></span><span class="what">Licence of first occupation, or equivalent, for new and recent homes</span></li><li><span class="tick"></span><span class="what">No unpaid IBI, community fees or utility bills</span></li><li><span class="tick"></span><span class="what">Rural homes: land and buildings legal, plot as described</span></li></ul></div>
+<div class="step"><h3>Community of owners</h3><ul class="tasks"><li><span class="tick"></span><span class="what">Current cuotas, and how they have changed</span></li><li><span class="tick"></span><span class="what">Recent accounts and actas (minutes)</span></li><li><span class="tick"></span><span class="what">Any derramas agreed or proposed, and who pays</span></li><li><span class="tick"></span><span class="what">Certificate that the seller is up to date with fees</span></li><li><span class="tick"></span><span class="what">Estatutos: holiday letting, pets, changes to the outside</span></li></ul></div>
+<div class="step"><h3>Off-plan and new build</h3><ul class="tasks"><li><span class="tick"></span><span class="what">Stage payments covered by a bank guarantee or insurance in the client's name</span></li><li><span class="tick"></span><span class="what">Developer's track record checked; building licence granted</span></li><li><span class="tick"></span><span class="what">Full specification attached to the contract</span></li><li><span class="tick"></span><span class="what">Plans for neighbouring plots checked</span></li><li><span class="tick"></span><span class="what">Delay terms agreed in writing</span></li></ul></div>
+<div class="step"><h3>Scam safeguards</h3><ul class="tasks"><li><span class="tick"></span><span class="what">No deposit until the lawyer has checked the property and seller</span></li><li><span class="tick"></span><span class="what">Bank details confirmed by phone with a known person before any payment</span></li><li><span class="tick"></span><span class="what">No pressure to sign quickly; no part-payment in cash</span></li><li><span class="tick"></span><span class="what">Seller is the registered owner, or has the legal right to sell</span></li><li><span class="tick"></span><span class="what">Money only through a bank or regulated currency provider</span></li><li><span class="tick"></span><span class="what">Independent survey offered, and strongly advised for older villas</span></li></ul></div>
+</div>
+    </div>
+  </section>
+
+  <section class="p-section" id="notes">
+    <div class="wrap">
+      <h2>Notes</h2>
+      <p class="sub">Newest first. Date, who, and what was said or decided.</p>
+      <ul class="log">
+<li><span class="when">13 Dec</span>Jane: shortlist of four sent. Clare keen on Benissa; Tom worried about the Altea Hills fees.</li>
+<li><span class="when">4 Dec</span>Estelle: lawyer appointed; NIE applications started.</li>
+<li><span class="when">26 Nov</span>Jane: vision form agreed. Must-haves: sea view, level walk to a café, room for the dog.</li>
+</ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© 2026 Vive Libre · Team page, not for clients</span>
+      <span>Independent buyer's agent &amp; relocation concierge · Costa Blanca North, Spain</span>
+    </div>
+  </div>
+</footer>
+<script src="/site.js?v=30" defer></script>
+</body>
+</html>

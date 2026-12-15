@@ -11,6 +11,17 @@ Each client has a private page at `vivelibrespain.com/portal/<client>`, protecte
    `{"smith":"…","jones":"…"}`. Redeploy so the change takes effect.
 4. Send the client the link and password separately (e.g. link by email, password by WhatsApp).
 
+## Team pages (Jane and Estelle only)
+- `/portal/team` lists every client: lead, stage, next step, next key date and links. Add a row for each new client.
+- `/portal/team/<client>` is our private page for that client: the 11-step checklist under the client's five stages,
+  client record, discovery call notes, early purchase checks, purchase contacts, purchase checks and a notes log.
+  Copy `portal/team/sample.html` to `portal/team/<client>.html` when you add a client.
+- The team password is the `team` entry in `PORTAL_CLIENTS`. Make it with
+  `node scripts/portal-hash.mjs team '<password>'`, add it alongside the clients and redeploy.
+  Sign in at `/portal-login?c=team`.
+- Signed in as the team, you can also open every client's own page. A client's password never opens a team page.
+- `team` is reserved: don't use it as a client name.
+
 ## Remove a client or reset a password
 Remove or replace their entry in `PORTAL_CLIENTS` and redeploy. Changing a password signs them out everywhere.
 

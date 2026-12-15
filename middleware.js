@@ -7,6 +7,14 @@
  *   POST /portal/<client>/login    -> checks the password, sets the cookie, redirects to the page
  *   GET  /portal/<client>/logout   -> clears the cookie
  *
+ * Team pages (Jane and Estelle only):
+ *   GET  /portal/team              -> team home: every client, the process, the supplier directory
+ *   GET  /portal/team/<client>     -> our private page for that client (checklists, notes, contacts)
+ *   POST /portal/team/login        -> checks the team password, sets the team cookie
+ *   GET  /portal/team/logout       -> clears the team cookie
+ * The team password is the "team" entry in PORTAL_CLIENTS. A team cookie also opens every
+ * client's own page, so we can see exactly what they see. A client cookie never opens a team page.
+ *
  * Settings (Vercel project > Settings > Environment Variables, never in this repo):
  *   PORTAL_SECRET   long random string used to sign the login cookie
  *   PORTAL_CLIENTS  JSON: {"<client>": "<salt>:<pbkdf2 hash>", ...}
@@ -67,6 +75,31 @@ function redirect(location, cookie) {
 
 function cookieName(client) { return `vl_portal_${client}`; }
 
+async function validCookie(request, name, who, stored, secret) {
+  const cookie = getCookie(request, name);
+  if (!cookie || !stored) return false;
+  const [expires, sig] = cookie.split('.');
+  const hash = String(stored).split(':')[1];
+  return Number(expires) > Date.now() / 1000 && safeEqual(sig, await sign(`${who}.${expires}.${hash}`, secret));
+}
+
+async function login(request, who, stored, secret, name, path, back) {
+  if (request.method !== 'POST') return redirect(back);
+  let password = '';
+  try { password = String((await request.formData()).get('password') || ''); } catch { /* empty */ }
+  const [salt, hash] = String(stored).split(':');
+  const ok = password && salt && hash && safeEqual(await pbkdf2(password, salt), hash);
+  if (!ok) return redirect(back + '&e=1');
+  const expires = Math.floor(Date.now() / 1000) + COOKIE_DAYS * 86400;
+  // The signature covers the stored hash, so changing a password signs everyone out.
+  const value = `${expires}.${await sign(`${who}.${expires}.${hash}`, secret)}`;
+  return redirect(path, `${name}=${value}; Path=${path === '/portal/team' ? '/portal' : path}; Max-Age=${COOKIE_DAYS * 86400}; HttpOnly; Secure; SameSite=Lax`);
+}
+
+const NEXT = () => new Response(null, { headers: { 'x-middleware-next': '1' } });
+const TEAM = 'team';
+const TEAM_COOKIE = 'vl_portal_team';
+
 export default async function middleware(request) {
   const url = new URL(request.url);
   const parts = url.pathname.replace(/\.html$/, '').split('/').filter(Boolean); // ['portal', client, action?]
@@ -74,6 +107,17 @@ export default async function middleware(request) {
   const action = parts[2] || '';
   const secret = process.env.PORTAL_SECRET;
   const known = clients();
+
+  // Team area: /portal/team and /portal/team/<client>, behind the team password.
+  if (client === TEAM) {
+    if (!secret || !known[TEAM]) return redirect('/portal-login?c=team');
+    if (action === 'logout') {
+      return redirect('/portal-login?c=team&out=1', `${TEAM_COOKIE}=; Path=/portal; Max-Age=0; HttpOnly; Secure; SameSite=Lax`);
+    }
+    if (action === 'login') return login(request, TEAM, known[TEAM], secret, TEAM_COOKIE, '/portal/team', '/portal-login?c=team');
+    if (await validCookie(request, TEAM_COOKIE, TEAM, known[TEAM], secret)) return NEXT();
+    return redirect('/portal-login?c=team');
+  }
 
   // No client named, unknown client, or portal not configured: send to the login page.
   if (!client || !/^[a-z0-9-]{2,40}$/.test(client) || !secret || !known[client]) {
@@ -88,27 +132,10 @@ export default async function middleware(request) {
     return redirect(`/portal-login?c=${client}&out=1`, `${name}=; Path=${path}; Max-Age=0; HttpOnly; Secure; SameSite=Lax`);
   }
 
-  if (action === 'login') {
-    if (request.method !== 'POST') return redirect(`/portal-login?c=${client}`);
-    let password = '';
-    try { password = String((await request.formData()).get('password') || ''); } catch { /* empty */ }
-    const [salt, hash] = String(known[client]).split(':');
-    const ok = password && salt && hash && safeEqual(await pbkdf2(password, salt), hash);
-    if (!ok) return redirect(`/portal-login?c=${client}&e=1`);
-    const expires = Math.floor(Date.now() / 1000) + COOKIE_DAYS * 86400;
-    // The signature covers the stored hash, so changing a password signs everyone out.
-    const value = `${expires}.${await sign(`${client}.${expires}.${hash}`, secret)}`;
-    return redirect(path, `${name}=${value}; Path=${path}; Max-Age=${COOKIE_DAYS * 86400}; HttpOnly; Secure; SameSite=Lax`);
-  }
+  if (action === 'login') return login(request, client, known[client], secret, name, path, `/portal-login?c=${client}`);
 
-  // Any other page or file for this client: needs a valid cookie.
-  const cookie = getCookie(request, name);
-  if (cookie) {
-    const [expires, sig] = cookie.split('.');
-    const hash = String(known[client]).split(':')[1];
-    if (Number(expires) > Date.now() / 1000 && safeEqual(sig, await sign(`${client}.${expires}.${hash}`, secret))) {
-      return new Response(null, { headers: { 'x-middleware-next': '1' } });
-    }
-  }
+  // Any other page or file for this client: needs their cookie, or the team cookie.
+  if (await validCookie(request, name, client, known[client], secret)) return NEXT();
+  if (known[TEAM] && await validCookie(request, TEAM_COOKIE, TEAM, known[TEAM], secret)) return NEXT();
   return redirect(`/portal-login?c=${client}`);
 }
