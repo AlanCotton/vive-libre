@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /portal
+Disallow: /portal-login
 
 Sitemap: https://vivelibrespain.com/sitemap.xml
