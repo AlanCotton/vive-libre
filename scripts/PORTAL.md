@@ -37,3 +37,30 @@ Remove or replace their entry in `PORTAL_CLIENTS` and redeploy. Changing a passw
 - Never put passports, proof of funds or other ID documents on a portal page. Link to the client's private Drive folder instead.
 - `PORTAL_SECRET` (a long random string) signs the login cookie. Changing it signs everyone out.
 - Pages under `/portal/` are excluded from search engines and never cached.
+
+## Page content from the Google Sheet
+
+Everything clients, partners and the team see on their portal pages can come from one private Google Sheet,
+"Vive Libre client portal" (in the shared Drive folder with the Partner Agreement). Its "How to use" tab
+explains each tab. Colour of a column heading shows who sees it: blue for the client, teal for the partner,
+dark for the team only.
+
+How it fits together:
+
+- `scripts/portal-sheet.gs` is the Apps Script bound to the sheet. Deployed as a web app (Execute as: me,
+  Who has access: anyone), it answers only requests carrying its token, and returns one page's data at a time.
+- Vercel env vars `PORTAL_SHEET_URL` (the web app URL) and `PORTAL_SHEET_TOKEN` (the token in the script)
+  switch the site over. Without them, the static pages in `/portal` are served as before.
+- `/portal-app/` holds the page templates and `portal.js`, which fills them in from `<page>/data`.
+  The middleware checks the login before passing any data, and the sheet script filters it per person.
+- Logins stay in `PORTAL_CLIENTS`. A new client or partner needs a row in the sheet AND a login made with
+  `scripts/portal-hash.mjs`. Usernames are the same in both places.
+- A partner sees a client's stage only when the Introductions row says "Client agreed to share" = Yes and the
+  client's row says "Partner can see progress" = Yes. Otherwise they see only what we type in
+  "Status for partner" (write it as "Label: note", e.g. "Discovery call: booked for 18 December").
+- "Portal access" = No on a Clients or Partners row hides that page's content at once.
+- Partners can send an introduction from their page. It is added to the Introductions tab and emailed to the
+  address in Lists > "Notify new introductions to".
+
+If the script changes, paste the new version into Extensions > Apps Script and use
+Deploy > Manage deployments > Edit > New version, so the web app URL stays the same.

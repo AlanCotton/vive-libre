@@ -30,6 +30,15 @@
  *                   Make an entry with:  node scripts/portal-hash.mjs <client> '<password>'
  *
  * Removing a client from PORTAL_CLIENTS (or changing their password) locks them out at once.
+ *
+ * Page content from the Google Sheet (optional):
+ *   PORTAL_SHEET_URL    the Apps Script web app URL of the "Vive Libre client portal" sheet (scripts/portal-sheet.gs)
+ *   PORTAL_SHEET_TOKEN  the token set at the top of that script
+ * With both set, /portal/<client>, /portal/partners/<name> and /portal/team/<client> show the templates in
+ * /portal-app, which load their content from <page>/data. This middleware checks the login, then asks the
+ * sheet for only what that person may see. /portal/team/data feeds the live tables on the team home page,
+ * and POST /portal/partners/<name>/introduce adds a partner's introduction to the sheet.
+ * Without them, the static files in /portal are served as before.
  */
 
 export const config = { matcher: ['/portal', '/portal/:path*'] };
@@ -178,10 +187,68 @@ async function anyLogin(request, known, secret) {
   return res.headers.get('Location').startsWith('/portal/') ? res : fail;
 }
 
+
+// ---------- pages filled in from the Google Sheet ----------
+// When PORTAL_SHEET_URL and PORTAL_SHEET_TOKEN are set, client, partner and team-client pages are drawn
+// from the "Vive Libre client portal" sheet (through its Apps Script web app). Without them, the static
+// files in /portal are served exactly as before.
+function sheetOn() { return Boolean(process.env.PORTAL_SHEET_URL && process.env.PORTAL_SHEET_TOKEN); }
+
+async function sheet(params, form) {
+  const u = new URL(process.env.PORTAL_SHEET_URL);
+  const opts = { redirect: 'follow', signal: AbortSignal.timeout(15000) };
+  if (form) {
+    const body = new URLSearchParams({ token: process.env.PORTAL_SHEET_TOKEN, ...params, ...form });
+    opts.method = 'POST';
+    opts.body = body.toString();
+    opts.headers = { 'Content-Type': 'application/x-www-form-urlencoded' };
+  } else {
+    u.searchParams.set('token', process.env.PORTAL_SHEET_TOKEN);
+    for (const [k, v] of Object.entries(params)) u.searchParams.set(k, v);
+  }
+  try {
+    const res = await fetch(u, opts);
+    return JSON.parse(await res.text());
+  } catch {
+    return { error: 'unavailable' };
+  }
+}
+
+function json(obj, status = 200) {
+  return new Response(JSON.stringify(obj), {
+    status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' },
+  });
+}
+
+async function data(view, id, viewer) {
+  if (!sheetOn()) return json({ error: 'not_configured' }, 404);
+  const d = await sheet({ view, id });
+  if (d && !d.error) d.viewer = viewer;
+  return json(d || { error: 'unavailable' }, d && d.error === 'denied' ? 502 : 200);
+}
+
+// Show a page template from /portal-app (outside this middleware) at the requested address.
+function page(request, name) {
+  return new Response(null, { headers: { 'x-middleware-rewrite': new URL(`/portal-app/${name}`, request.url).toString() } });
+}
+
+async function introduce(request, who) {
+  if (request.method !== 'POST' || !sheetOn()) return redirect(`/portal/partners/${who}#introduce`);
+  let form;
+  try { form = await request.formData(); } catch { return redirect(`/portal/partners/${who}?sent=0#introduce`); }
+  const get = (k, n) => String(form.get(k) || '').trim().slice(0, n);
+  if (!get('client_name', 120) || !get('contact', 200) || get('agreed', 3) !== 'yes') return redirect(`/portal/partners/${who}?sent=0#introduce`);
+  const res = await sheet({ action: 'introduce' }, {
+    partner: who, client_name: get('client_name', 120), area: get('area', 120), contact: get('contact', 200),
+    notes: get('notes', 1000), share: get('share', 3) === 'yes' ? 'yes' : 'no',
+  });
+  return redirect(`/portal/partners/${who}?sent=${res && res.ok ? 1 : 0}#introduce`);
+}
+
 const NEXT = () => new Response(null, { headers: { 'x-middleware-next': '1' } });
 const TEAM = 'team';
 const PARTNERS = 'partners';
-const RESERVED = [TEAM, PARTNERS, 'login'];
+const RESERVED = [TEAM, PARTNERS, 'login', 'data', 'logout', 'introduce'];
 const TEAM_COOKIE = 'vl_portal_team';
 
 export default async function middleware(request) {
@@ -205,8 +272,16 @@ export default async function middleware(request) {
       return redirect('/portal-login?out=1', `${TEAM_COOKIE}=; Path=/portal; Max-Age=0; HttpOnly; Secure; SameSite=Lax`);
     }
     if (action === 'login') return teamLogin(request, known, secret);
-    if (await validTeamCookie(request, known, secret)) return NEXT();
-    return redirect('/portal-login');
+    if (!(await validTeamCookie(request, known, secret))) {
+      return /\/data$/.test(url.pathname) ? json({ error: 'signed_out' }, 401) : redirect('/portal-login');
+    }
+    if (action === 'data') return data('team', '', 'team');
+    const sub = parts[3] || '';
+    if (action && /^[a-z0-9-]{2,40}$/.test(action) && sheetOn()) {
+      if (sub === 'data') return data('teamclient', action, 'team');
+      if (!sub) return page(request, 'team-client');
+    }
+    return NEXT();
   }
 
   // Partner pages: /portal/partners/<name>, behind that partner's login (or the team login).
@@ -218,9 +293,14 @@ export default async function middleware(request) {
     const name = cookieName(entry);
     const path = `/portal/partners/${who}`;
     if (sub === 'logout') return redirect('/portal-login?out=1', `${name}=; Path=${path}; Max-Age=0; HttpOnly; Secure; SameSite=Lax`);
-    if (await validCookie(request, name, entry, known[entry], secret)) return NEXT();
-    if (await validTeamCookie(request, known, secret)) return NEXT();
-    return redirect(`/portal-login?c=${encodeURIComponent(who)}`);
+    let viewer = '';
+    if (await validCookie(request, name, entry, known[entry], secret)) viewer = 'partner';
+    else if (await validTeamCookie(request, known, secret)) viewer = 'team';
+    if (!viewer) return sub === 'data' ? json({ error: 'signed_out' }, 401) : redirect(`/portal-login?c=${encodeURIComponent(who)}`);
+    if (sub === 'data') return data('partner', who, viewer);
+    if (sub === 'introduce') return introduce(request, who);
+    if (!sub && sheetOn()) return page(request, 'partner');
+    return NEXT();
   }
 
   // No client named, unknown client, or portal not configured: send to the login page.
@@ -239,7 +319,11 @@ export default async function middleware(request) {
   if (action === 'login') return login(request, client, known[client], secret, name, path, `/portal-login?c=${client}`);
 
   // Any other page or file for this client: needs their cookie, or the team cookie.
-  if (await validCookie(request, name, client, known[client], secret)) return NEXT();
-  if (await validTeamCookie(request, known, secret)) return NEXT();
-  return redirect(`/portal-login?c=${client}`);
+  let viewer = '';
+  if (await validCookie(request, name, client, known[client], secret)) viewer = 'client';
+  else if (await validTeamCookie(request, known, secret)) viewer = 'team';
+  if (!viewer) return action === 'data' ? json({ error: 'signed_out' }, 401) : redirect(`/portal-login?c=${client}`);
+  if (action === 'data') return data('client', client, viewer);
+  if (!action && sheetOn()) return page(request, 'client');
+  return NEXT();
 }
