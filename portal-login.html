@@ -44,12 +44,17 @@
         <label for="ref">Client reference</label>
         <input id="ref" name="ref" autocomplete="username" required pattern="[A-Za-z0-9-]{2,40}" placeholder="As in your welcome email">
       </div>
+      <div class="field" id="user-field" hidden>
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" autocapitalize="none" pattern="[A-Za-z0-9-]{2,30}">
+      </div>
       <div class="field">
         <label for="password">Password</label>
         <input id="password" name="password" type="password" autocomplete="current-password" required>
       </div>
       <button class="btn btn-lilac" type="submit">Sign in <span class="arr">→</span></button>
     </form>
+    <p class="login-help" id="team-link"><a href="/portal-login?c=team">Team sign-in</a></p>
     <p class="login-help">Forgotten your password? Message <a href="https://wa.me/447770447149">Jane</a> or <a href="https://wa.me/34675981829">Estelle</a>, or email <a href="mailto:hello@vivelibrespain.com">hello@vivelibrespain.com</a>.</p>
   </div>
 </main>
@@ -64,12 +69,17 @@
   if (c === "team") {
     document.getElementById("kicker").textContent = "Team sign-in";
     document.getElementById("title").textContent = "Jane, Estelle and Alan only.";
-    document.getElementById("intro").textContent = "Sign in with the team password to see every client's private notes and checklists.";
+    document.getElementById("intro").textContent = "Sign in with your own username and password to see every client's private notes and checklists.";
+    document.getElementById("err").textContent = "That username and password didn't match. Please try again.";
+    document.getElementById("user-field").hidden = false;
+    document.getElementById("username").required = true;
+    document.getElementById("ref").removeAttribute("autocomplete");
+    document.getElementById("team-link").hidden = true;
     document.title = "Team sign-in | Vive Libre";
   }
   if (q.get("e")) document.getElementById("err").hidden = false;
   if (q.get("out")) document.getElementById("out").hidden = false;
-  (ref.value ? document.getElementById("password") : ref).focus();
+  (c === "team" ? document.getElementById("username") : ref.value ? document.getElementById("password") : ref).focus();
   form.addEventListener("submit", function () {
     form.action = "/portal/" + encodeURIComponent(ref.value.trim().toLowerCase()) + "/login";
   });

@@ -10,10 +10,10 @@
  * Team pages (Jane, Estelle and Alan only):
  *   GET  /portal/team              -> team home: every client, the process, the supplier directory
  *   GET  /portal/team/<client>     -> our private page for that client (checklists, notes, contacts)
- *   POST /portal/team/login        -> checks the team password, sets the team cookie
+ *   POST /portal/team/login        -> checks a team username and password, sets the team cookie
  *   GET  /portal/team/logout       -> clears the team cookie
- * The shared team password is the "team" entry in PORTAL_CLIENTS. Personal team logins are
- * entries named "team-<name>" (e.g. "team-alan"): same access, and each can be removed on its own.
+ * Each of us signs in with a username and password. A team login is the entry "team-<username>"
+ * in PORTAL_CLIENTS (e.g. "team-jane"); removing an entry locks out only that person.
  * A team cookie also opens every client's own page, so we can see exactly what they see.
  * A client cookie never opens a team page.
  *
@@ -98,18 +98,24 @@ async function login(request, who, stored, secret, name, path, back) {
   return redirect(path, `${name}=${value}; Path=${path === '/portal/team' ? '/portal' : path}; Max-Age=${COOKIE_DAYS * 86400}; HttpOnly; Secure; SameSite=Lax`);
 }
 
-// Team members: the shared "team" entry plus any personal "team-<name>" entries.
+// Team members: every "team-<username>" entry.
 function teamMembers(known) {
-  return Object.keys(known).filter((k) => k === 'team' || /^team-[a-z0-9-]{2,30}$/.test(k));
+  return Object.keys(known).filter((k) => /^team-[a-z0-9-]{2,30}$/.test(k));
 }
 
 async function teamLogin(request, known, secret) {
   const back = '/portal-login?c=team';
   if (request.method !== 'POST') return redirect(back);
   let password = '';
-  try { password = String((await request.formData()).get('password') || ''); } catch { /* empty */ }
-  if (!password) return redirect(back + '&e=1');
-  for (const member of teamMembers(known)) {
+  let username = '';
+  try {
+    const form = await request.formData();
+    password = String(form.get('password') || '');
+    username = String(form.get('username') || '').trim().toLowerCase();
+  } catch { /* empty */ }
+  const member = `team-${username}`;
+  if (!password || !teamMembers(known).includes(member)) return redirect(back + '&e=1');
+  {
     const [salt, hash] = String(known[member]).split(':');
     if (salt && hash && safeEqual(await pbkdf2(password, salt), hash)) {
       const expires = Math.floor(Date.now() / 1000) + COOKIE_DAYS * 86400;
@@ -142,7 +148,7 @@ export default async function middleware(request) {
   const secret = process.env.PORTAL_SECRET;
   const known = clients();
 
-  // Team area: /portal/team and /portal/team/<client>, behind the team password.
+  // Team area: /portal/team and /portal/team/<client>, behind each person's team login.
   if (client === TEAM) {
     if (!secret || teamMembers(known).length === 0) return redirect('/portal-login?c=team');
     if (action === 'logout') {
