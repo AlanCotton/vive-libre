@@ -245,6 +245,74 @@
       '</main>';
   }
 
+
+  // ---------- partner recruitment (team home) ----------
+  var PROSPECT_STAGES = [
+    { name: '1. To research' }, { name: '2. To contact' }, { name: '3. Contacted' }, { name: '4. In conversation' },
+    { name: '5. Agreement sent' }, { name: '6. Signed up' }, { name: 'Not now' }, { name: 'Not suitable' }];
+  var prospectFilter = 'open';
+  function prospects(list, stages) {
+    var box = document.getElementById('prospects-body');
+    if (!box) return;
+    stages = stages && stages.length ? stages : PROSPECT_STAGES;
+    list = list.filter(function (p) { return p['Business']; });
+    var order = {};
+    stages.forEach(function (s, i) { order[s.name] = i; });
+    var pri = { high: 0, medium: 1, low: 2 };
+    list.sort(function (a, b) {
+      return ((order[a['Stage']] != null ? order[a['Stage']] : 99) - (order[b['Stage']] != null ? order[b['Stage']] : 99)) ||
+        ((pri[String(a['Priority']).toLowerCase()] != null ? pri[String(a['Priority']).toLowerCase()] : 3) - (pri[String(b['Priority']).toLowerCase()] != null ? pri[String(b['Priority']).toLowerCase()] : 3)) ||
+        String(a['Business']).localeCompare(String(b['Business']));
+    });
+    var closed = function (p) { return /^6\.|signed|not suitable/i.test(p['Stage'] || ''); };
+    var today = new Date(); today.setHours(23, 59, 59, 0);
+    var due = list.filter(function (p) { var t = Date.parse(p['Follow-up date'] || ''); return t && t <= today.getTime() && !closed(p); });
+    function draw() {
+      var shown = list.filter(function (p) {
+        if (prospectFilter === 'all') return true;
+        if (prospectFilter === 'open') return !closed(p) && !/^not now/i.test(p['Stage'] || '');
+        if (prospectFilter === 'due') return due.indexOf(p) >= 0;
+        return p['Stage'] === prospectFilter;
+      });
+      var chip = function (key, label, n) {
+        return '<button type="button" class="chip' + (prospectFilter === key ? ' on' : '') + '" data-f="' + esc(key) + '">' + esc(label) + ' <b>' + n + '</b></button>';
+      };
+      var open = list.filter(function (p) { return !closed(p) && !/^not now/i.test(p['Stage'] || ''); }).length;
+      box.innerHTML =
+        '<div class="counts">' + stages.map(function (s) {
+          var n = list.filter(function (p) { return p['Stage'] === s.name; }).length;
+          return '<div class="count" title="' + esc(s.text || '') + '"><b>' + n + '</b><span>' + esc(stageName(s.name) || s.name) + '</span></div>';
+        }).join('') + '</div>' +
+        (due.length ? '<p class="p-notice warn"><strong>Follow-ups due:</strong> ' + due.map(function (p) { return esc(p['Business']) + (p['Owner'] ? ' (' + esc(p['Owner']) + ')' : ''); }).join(', ') + '</p>' : '') +
+        '<div class="chips">' + chip('open', 'Still to win', open) + (due.length ? chip('due', 'Follow-up due', due.length) : '') +
+        stages.map(function (s) { var n = list.filter(function (p) { return p['Stage'] === s.name; }).length; return n ? chip(s.name, stageName(s.name) || s.name, n) : ''; }).join('') +
+        chip('all', 'All', list.length) + '</div>' +
+        table([
+          ['Business', 'Business', function (p) { return '<strong>' + esc(p['Business']) + '</strong><br><span style="font-size:0.82rem;color:var(--ink-mute)">' + esc([p['Group'], p['Area / coverage']].filter(Boolean).join(' · ')) + '</span>'; }],
+          ['Priority', 'Priority', function (p) { var v = String(p['Priority'] || ''); return v ? '<span class="pill' + (/high/i.test(v) ? '' : /low/i.test(v) ? ' off' : ' warm') + '">' + esc(v) + '</span>' : ''; }],
+          ['Stage', 'Stage', function (p) { var v = p['Stage'] || ''; return '<span class="pill' + (/^6\.|signed/i.test(v) ? '' : /not /i.test(v) ? ' off' : ' warm') + '">' + esc(stageName(v) || v || 'Not set') + '</span>'; }],
+          ['Next step', 'Next step', function (p) { return esc(p['Next step']) + (p['Notes (what was said)'] ? '<br><span style="font-size:0.82rem;color:var(--ink-mute)">' + esc(p['Notes (what was said)']) + '</span>' : ''); }],
+          ['Owner', 'Owner', function (p) { return blank(p['Owner'], '—'); }],
+          ['Last contact', 'Last contact', function (p) { return blank(p['Last contact'], 'None yet'); }],
+          ['Follow-up', 'Follow-up date', function (p) { return due.indexOf(p) >= 0 ? '<span class="pill warm">' + esc(p['Follow-up date']) + '</span>' : esc(p['Follow-up date']); }],
+          ['Contact', 'Phone', function (p) {
+            var bits = [];
+            if (p['Email'] && /@/.test(p['Email'])) bits.push(esc(p['Email'].split(/[;,]\s*/)[0]));
+            if (p['Phone'] && /\d/.test(p['Phone'])) bits.push(esc(p['Phone']));
+            if (url(p['Contact page'])) bits.push('<a href="' + url(p['Contact page']) + '" target="_blank" rel="noopener">Contact page</a>');
+            if (!('Phone' in p)) return '<span class="blank">In the sheet</span>';
+            return bits.join('<br>') || '<span class="blank">To find</span>';
+          }]], shown, 'None at this stage.');
+      Array.prototype.forEach.call(box.querySelectorAll('.chip'), function (b) {
+        b.addEventListener('click', function () { prospectFilter = b.getAttribute('data-f'); draw(); });
+      });
+    }
+    draw();
+  }
+  if (view === 'team') {
+    try { var snap = document.getElementById('prospects-data'); if (snap) prospects(JSON.parse(snap.textContent), null); } catch (e) { /* ignore */ }
+  }
+
   // ---------- team home: live tables on top of the static page ----------
   function teamHome(d) {
     var clients = d.clients.filter(function (c) { return c['Username']; });
@@ -278,6 +346,7 @@
     }
     var stamp = document.querySelector('.portal-head .meta strong');
     if (stamp) stamp.textContent = 'live from the sheet';
+    if (d.prospects) prospects(d.prospects, d.prospectStages);
     var intro = document.getElementById('partners');
     var html = '<div class="wrap"><h2>Partners and introductions</h2><p class="sub">From the Partners and Introductions tabs. A partner sees a client\'s stage only when the client agreed to share and "Partner can see progress" is Yes.</p>' +
       table([['Partner', 'Business', function (p) { return '<strong>' + esc(p['Business']) + '</strong><br><span style="font-size:0.82rem;color:var(--ink-mute)">' + esc(p['Type']) + '</span>'; }],

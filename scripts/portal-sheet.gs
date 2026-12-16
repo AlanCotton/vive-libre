@@ -9,7 +9,7 @@
  *
  * It also:
  *   - adds partner introductions sent from a partner's portal page to the Introductions tab, and emails us;
- *   - fills in "Last updated" on the Clients or Partners tab whenever one of their rows is edited;
+ *   - fills in "Last updated" on the Clients, Partners or Partner prospects tab whenever one of their rows is edited;
  *   - adds a "Vive Libre" menu with "Add checklist for a client".
  */
 
@@ -193,6 +193,9 @@ function teamView_() {
     }),
     registrations: tab_('Agent registrations').map(function (r) { r['Client name'] = name(r['Client']); return r; }),
     introductions: tab_('Introductions'),
+    prospects: tab_('Partner prospects'),
+    prospectStages: tab_('Lists').filter(function (r) { return r['Prospect stage']; })
+      .map(function (r) { return { name: r['Prospect stage'], text: r['What it means'] }; }),
     log: tab_('Contact log').slice(0, 200)
   };
 }
@@ -304,7 +307,7 @@ function onEdit(e) {
   const n = e.range.getNumRows();
   if (first + n - 1 < 2) return;
   const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
-  if (name === 'Clients' || name === 'Partners') {
+  if (name === 'Clients' || name === 'Partners' || name === 'Partner prospects') {
     const col = head.indexOf('Last updated') + 1;
     if (col > 0 && !(e.range.getColumn() <= col && e.range.getLastColumn() >= col && n === 1)) {
       const start = Math.max(first, 2);

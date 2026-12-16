@@ -109,3 +109,10 @@ table.rec thead th { width: auto; font-size: 0.75rem; letter-spacing: 0.05em; te
 .p-notice.warn { background: #fff4d6; border-color: #c9a227; }
 .step .count-done { font-size: 0.8rem; font-weight: 600; color: var(--ink-mute); }
 .tasks li .note { display: block; font-size: 0.82rem; color: var(--ink-mute); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.chip { font: inherit; font-size: 0.82rem; font-weight: 600; padding: 0.35rem 0.8rem; border-radius: 100px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.chip b { color: var(--sea); margin-left: 0.2rem; }
+.chip.on { background: var(--sea); border-color: var(--sea); color: #fff; }
+.chip.on b { color: #fff; }
+#prospects .counts { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+#prospects td .pill { white-space: nowrap; }
