@@ -125,6 +125,9 @@ table.rec thead th { width: auto; font-size: 0.75rem; letter-spacing: 0.05em; te
   <div class="wrap">
     <ul>
       <li><a href="#clients">Clients</a></li>
+      <li><a href="#agents">Agent registrations</a></li>
+      <li><a href="#referrals">Referral fees</a></li>
+      <li><a href="#how">How we work</a></li>
       <li><a href="#suppliers">Suppliers and partners</a></li>
     </ul>
   </div>
@@ -144,12 +147,13 @@ table.rec thead th { width: auto; font-size: 0.75rem; letter-spacing: 0.05em; te
       </div>
       <div style="overflow-x:auto">
       <table class="rec sumtable">
-        <thead><tr><th>Client</th><th>Lead</th><th>Stage</th><th>Next step</th><th>Next key date</th><th>Last updated</th><th>Pages</th></tr></thead>
+        <thead><tr><th>Client</th><th>Lead</th><th>Stage</th><th>Fee</th><th>Next step</th><th>Next key date</th><th>Last updated</th><th>Pages</th></tr></thead>
         <tbody>
           <tr>
             <td><strong>Tom and Clare</strong> <span class="pill off">Sample</span><br><span class="when" style="font-size:0.82rem;color:var(--ink-mute)">Benissa, Moraira, Altea · up to €1.6m</span></td>
             <td>Jane</td>
             <td><span class="pill warm">2. Finding a home</span></td>
+            <td>€[5,000] retainer, paid<br><span style="font-size:0.82rem;color:var(--ink-mute)">Full service</span></td>
             <td>Book viewings once they reply on the shortlist; confirm hotel and orientation route</td>
             <td>12 January: visit starts</td>
             <td>15 December</td>
@@ -161,11 +165,49 @@ table.rec thead th { width: auto; font-size: 0.75rem; letter-spacing: 0.05em; te
     </div>
   </section>
 
-  <section class="p-section bg-sand" id="suppliers">
+  <section class="p-section bg-sand" id="agents">
+    <div class="wrap">
+      <h2>Agent registrations</h2>
+      <p class="sub">Every client we've registered with an agency. A registration lasts 12 months (Partner Agreement, Schedule 2). Re-register before it expires if the client is still looking.</p>
+      <div style="overflow-x:auto"><table class="rec"><thead><tr><th>Client</th><th>Agency</th><th>Home(s)</th><th>Registered</th><th>Confirmed</th><th>Expires</th></tr></thead><tbody>
+<tr><td>Tom and Clare <span class="pill off">Sample</span></td><td>[Agency], Benissa</td><td>Sea-view villa, Benissa coast</td><td>12 Dec 2026</td><td>13 Dec 2026</td><td>12 Dec 2027</td></tr>
+<tr><td>Tom and Clare <span class="pill off">Sample</span></td><td>[Agency], Moraira</td><td>Contemporary home, Moraira</td><td>12 Dec 2026</td><td><span class="pill warm">Waiting</span></td><td>12 Dec 2027</td></tr>
+<tr><td>Tom and Clare <span class="pill off">Sample</span></td><td>[Agency], Altea</td><td>Villa in a gated community, Altea Hills</td><td>12 Dec 2026</td><td>12 Dec 2026</td><td>12 Dec 2027</td></tr>
+</tbody></table></div>
+    </div>
+  </section>
+
+  <section class="p-section" id="referrals">
+    <div class="wrap">
+      <h2>Referral fees</h2>
+      <p class="sub">Fees we owe and fees owed to us, across all clients. Every fee is disclosed to the client.</p>
+      <div style="overflow-x:auto"><table class="rec"><thead><tr><th>Client</th><th>Partner</th><th>We pay or receive</th><th>Basis</th><th>Amount</th><th>Due</th><th>Status</th></tr></thead><tbody>
+<tr><td colspan="7"><span class="blank">None yet</span></td></tr>
+</tbody></table></div>
+      <table class="rec" style="margin-top:1.2rem"><tr><th>UK and international agencies</th><td>We pay [10]% of the commission share we receive, within 14 days of being paid. No fee on retainers</td></tr><tr><th>Costa Blanca selling agents</th><td>They pay us a flat [1.5]% of the purchase price at the notary</td></tr><tr><th>Professionals</th><td>They pay us [10]% of the fees they receive from the client, within 14 days</td></tr><tr><th>Hotels</th><td>No referral fee either way: a guest offer and partner rate instead</td></tr><tr><th>Banks</th><td>To confirm with Daniel: regular introducer fees may need Bank of Spain registration</td></tr></table>
+    </div>
+  </section>
+
+  <section class="p-section bg-sand" id="how">
+    <div class="wrap">
+      <h2>How we work</h2>
+      <p class="sub">The internal steps that sit behind every client's page.</p>
+      <table class="rec">
+<tr><th>Discovery call</th><td>Have the call and take notes in Granola. Run the notes through Claude to pre-fill the client's portal page and our discovery call notes. The client then fills in the rest of their details (NIE, address, passport details) on their own portal page. We don't send forms: clients prefer to talk it through. The welcome pack lists the questions we'll ask.</td></tr>
+<tr><th>ID checks</th><td>First stage: a copy of the passport (or EU ID card or NIE) and proof of address, collected after the Instruction is signed. Second stage: the client's lawyer and the notary see the originals. Copies go in the client's private Drive folder, never on a portal page.</td></tr>
+<tr><th>Fees</th><td>Retainer by price band: €[5,000] for €1–2.5m, €[7,500] for €2.5–5m, €[10,000] for €5m and above. A flat [1.5]% commission share from the selling agency, the same from every agency. Tell the client in writing before every offer what we'll receive. If no agency pays, the completion fee applies.</td></tr>
+<tr><th>Service levels</th><td>Internal, not published. Higher-spend clients get a more hands-on service by default. Extras such as airport pickup and video tours of homes before a visit are offered at the higher levels. Record the level on each client's page.</td></tr>
+<tr><th>Agent registrations</th><td>Register the client with an agency by email, giving the client's name and the home, before any viewing. Keep the agency's confirmation and add it to the table above.</td></tr>
+<tr><th>Still to confirm</th><td>Whether the client's lawyer handles the utility changeover as part of the sale (ask the solicitor). Orientation fees (January).</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="p-section" id="suppliers">
     <div class="wrap">
       <h2>Supplier and partner directory</h2>
       <p class="sub">At least two names in each category, so we can always offer a choice.</p>
-      <div style="overflow-x:auto"><table class="rec"><thead><tr><th>Category</th><th>Used at step</th><th>Our contacts (two or more)</th></tr></thead><tbody><tr><td>Estate agencies, incl. off-market and developers</td><td>5. Search</td><td><span class="blank">To add</span></td></tr><tr><td>Independent property lawyers</td><td>7–9</td><td><span class="blank">To add</span></td></tr><tr><td>Banks and mortgage brokers</td><td>3, 7–8</td><td><span class="blank">To add</span></td></tr><tr><td>Currency specialists</td><td>8–9</td><td><span class="blank">To add</span></td></tr><tr><td>Surveyors and valuers</td><td>7</td><td><span class="blank">To add</span></td></tr><tr><td>Gestors</td><td>3, 10</td><td><span class="blank">To add</span></td></tr><tr><td>Cross-border tax and inheritance advisers</td><td>3, 10</td><td><span class="blank">To add</span></td></tr><tr><td>Architects and interior designers</td><td>10</td><td><span class="blank">To add</span></td></tr><tr><td>Builders and renovation managers</td><td>10</td><td><span class="blank">To add</span></td></tr><tr><td>Gardeners and maintenance</td><td>10</td><td><span class="blank">To add</span></td></tr><tr><td>Health and insurance brokers</td><td>10</td><td><span class="blank">To add</span></td></tr><tr><td>Schools (international and local)</td><td>2, 10</td><td><span class="blank">To add</span></td></tr><tr><td>Partner hotels (5-star)</td><td>4. Orientation</td><td><span class="blank">To add</span></td></tr><tr><td>Restaurants for orientation days</td><td>4. Orientation</td><td><span class="blank">To add</span></td></tr></tbody></table></div>
+      <div style="overflow-x:auto"><table class="rec"><thead><tr><th>Category</th><th>Used at step</th><th>Our contacts (two or more)</th></tr></thead><tbody><tr><td>Estate agencies, incl. off-market and developers</td><td>5. Search</td><td><span class="blank">To add</span></td></tr><tr><td>Independent property lawyers</td><td>7–9</td><td><span class="blank">To add</span></td></tr><tr><td>Banks and mortgage brokers</td><td>3, 7–8</td><td><span class="blank">To add</span></td></tr><tr><td>Currency specialists</td><td>8–9</td><td><span class="blank">To add</span></td></tr><tr><td>Surveyors and valuers</td><td>7</td><td><span class="blank">To add</span></td></tr><tr><td>Gestors</td><td>3, 10</td><td><span class="blank">To add</span></td></tr><tr><td>Cross-border tax and inheritance advisers</td><td>3, 10</td><td><span class="blank">To add</span></td></tr><tr><td>Architects and interior designers</td><td>10</td><td><span class="blank">To add</span></td></tr><tr><td>Builders and renovation managers</td><td>10</td><td><span class="blank">To add</span></td></tr><tr><td>Gardeners and maintenance</td><td>10</td><td><span class="blank">To add</span></td></tr><tr><td>Health and insurance brokers</td><td>10</td><td><span class="blank">To add</span></td></tr><tr><td>Schools (international and local)</td><td>2, 10</td><td><span class="blank">To add</span></td></tr><tr><td>Partner hotels (5-star)</td><td>4. Orientation</td><td><span class="blank">To add</span></td></tr><tr><td>Restaurants for orientation days</td><td>4. Orientation</td><td><span class="blank">To add</span></td></tr><tr><td>Qualified translators (town hall, padrón, residency)</td><td>10</td><td>Anne (to approach). <span class="blank">A qualified translator, not just a bilingual contact</span></td></tr><tr><td>Accountants</td><td>3, 10</td><td>Fiona's contact in Jávea: specialises in American clients. <span class="blank">Details to add</span></td></tr><tr><td>Cleaning companies</td><td>10</td><td><span class="blank">To research</span></td></tr><tr><td>Storage</td><td>9–10</td><td>Contacts in Moraira and Murcia only. <span class="blank">More needed nearer Altea</span></td></tr><tr><td>Luxury car hire and taxis</td><td>4, 5</td><td>Victoria (high-end SUVs and Range Rovers). <span class="blank">Details to add</span></td></tr><tr><td>Removals</td><td>9–10</td><td><span class="blank">No recommendations until we have a proper partnership in place</span></td></tr></tbody></table></div>
     </div>
   </section>
 </main>

@@ -21,6 +21,8 @@ Each client has a private page at `vivelibrespain.com/portal/<client>`, protecte
   Sign in at `/portal-login?c=team`.
 - Signed in as the team, you can also open every client's own page. A client's password never opens a team page.
 - `team` is reserved: don't use it as a client name.
+- The team home also has agent registrations (12 months each), referral fees and "How we work" (discovery calls, ID checks, fees,
+  service levels). Each client's team page has a Fees and agents section and a contact log: add a line after every conversation.
 
 ## Remove a client or reset a password
 Remove or replace their entry in `PORTAL_CLIENTS` and redeploy. Changing a password signs them out everywhere.
