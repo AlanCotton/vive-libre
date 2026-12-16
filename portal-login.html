@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=30">
+<title>Client portal sign in | Vive Libre</title>
+<style>
+.portal-login { min-height: 100vh; display: grid; place-items: center; padding: 104px var(--pad) 3rem; background: var(--sand); }
+.login-card { width: 100%; max-width: 440px; background: var(--shell); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.6rem, 4vw, 2.6rem); box-shadow: var(--shadow-soft); }
+.login-card h1 { font-size: clamp(1.7rem, 4vw, 2.2rem); line-height: 1.15; }
+.login-card .intro { color: var(--ink-soft); margin: 0.8rem 0 1.6rem; font-size: 0.98rem; }
+.login-card .btn { width: 100%; justify-content: center; }
+.notice { border-radius: var(--radius); padding: 0.8rem 1rem; font-size: 0.92rem; margin-bottom: 1.3rem; }
+.notice.err { background: #fdecec; color: #8a1f1f; border: 1px solid #f3c4c4; }
+.notice.ok { background: var(--foam); color: var(--ink); border: 1px solid var(--line); }
+.login-help { margin-top: 1.4rem; font-size: 0.88rem; color: var(--ink-mute); }
+.login-help a { color: var(--sea); font-weight: 600; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="horizonGrad" x1="6" y1="10" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4FA6D6"></stop><stop offset="0.52" stop-color="#74CEC9"></stop><stop offset="1" stop-color="#A6D8EC"></stop></linearGradient></defs></svg>
+<header class="site-header solid">
+  <div class="nav-inner">
+    <a aria-label="Vive Libre home" class="brand" href="/"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="13"></circle><line x1="9" y1="44" x2="55" y2="44"></line><line x1="15" y1="51" x2="49" y2="51"></line><line x1="23" y1="58" x2="41" y2="58"></line></svg><span class="brand-text">Vive Libre<span class="vl-sub">Costa Blanca</span></span></a>
+  </div>
+</header>
+
+<main class="portal-login">
+  <div class="login-card">
+    <span class="kicker" id="kicker">Client portal</span>
+    <h1 style="margin-top:0.8rem" id="title">Welcome back.</h1>
+    <p class="intro" id="intro">Sign in to see your shortlist, viewings and next steps.</p>
+    <p class="notice err" id="err" hidden role="alert">That password didn't match. Please try again, or ask Jane or Estelle to resend it.</p>
+    <p class="notice ok" id="out" hidden>You've signed out.</p>
+    <form id="login" method="post" action="/portal/login">
+      <div class="field" id="ref-field">
+        <label for="ref">Client reference</label>
+        <input id="ref" name="ref" autocomplete="username" required pattern="[A-Za-z0-9-]{2,40}" placeholder="As in your welcome email">
+      </div>
+      <div class="field" id="user-field" hidden>
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" autocapitalize="none" pattern="[A-Za-z0-9-]{2,30}">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-lilac" type="submit">Sign in <span class="arr">→</span></button>
+    </form>
+    <p class="login-help" id="team-link"><a href="/portal-login?c=team">Team sign-in</a></p>
+    <p class="login-help">Forgotten your password? Message <a href="https://wa.me/447770447149">Jane</a> or <a href="https://wa.me/34675981829">Estelle</a>, or email <a href="mailto:hello@vivelibrespain.com">hello@vivelibrespain.com</a>.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var c = (q.get("c") || "").toLowerCase();
+  var form = document.getElementById("login");
+  var ref = document.getElementById("ref");
+  if (/^[a-z0-9-]{2,40}$/.test(c)) { ref.value = c; document.getElementById("ref-field").hidden = true; }
+  if (c === "team") {
+    document.getElementById("kicker").textContent = "Team sign-in";
+    document.getElementById("title").textContent = "Jane, Estelle and Alan only.";
+    document.getElementById("intro").textContent = "Sign in with your own username and password to see every client's private notes and checklists.";
+    document.getElementById("err").textContent = "That username and password didn't match. Please try again.";
+    document.getElementById("user-field").hidden = false;
+    document.getElementById("username").required = true;
+    document.getElementById("ref").removeAttribute("autocomplete");
+    document.getElementById("team-link").hidden = true;
+    document.title = "Team sign-in | Vive Libre";
+  }
+  if (q.get("e")) document.getElementById("err").hidden = false;
+  if (q.get("out")) document.getElementById("out").hidden = false;
+  (c === "team" ? document.getElementById("username") : ref.value ? document.getElementById("password") : ref).focus();
+  form.addEventListener("submit", function () {
+    form.action = "/portal/" + encodeURIComponent(ref.value.trim().toLowerCase()) + "/login";
+  });
+})();
+</script>
+</body>
+</html>

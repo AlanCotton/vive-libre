@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=30">
+<title>Your portal | Vive Libre</title>
+<style>
+.sample-bar { background: #fff4d6; color: #5a4300; font-size: 0.85rem; text-align: center; padding: 0.5rem var(--pad); position: relative; z-index: 60; }
+.portal-head { padding-top: 120px; }
+.portal-head .meta { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin-top: 1rem; color: #134c56; font-size: 0.92rem; }
+.portal-head .meta strong { color: #0c3a43; }
+.signout { margin-left: auto; font-weight: 600; color: #0c3a43; text-decoration: underline; text-underline-offset: 3px; }
+.p-nav { position: sticky; top: 72px; z-index: 20; background: var(--shell); border-bottom: 1px solid var(--line); }
+.p-nav ul { list-style: none; padding: 0; display: flex; gap: 1.4rem; overflow-x: auto; padding-block: 0.8rem; font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
+.p-nav a { color: var(--sea); }
+.p-section { padding-block: clamp(2.6rem, 5vw, 4rem); border-bottom: 1px solid var(--line); scroll-margin-top: 130px; }
+.p-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.4rem; }
+.p-section .sub { color: var(--ink-soft); margin-bottom: 1.6rem; max-width: 60ch; }
+.stages { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.8rem; }
+.stage { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; background: #fff; }
+.stage .n { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-mute); }
+.stage h3 { font-size: 1.05rem; margin: 0.3rem 0; }
+.stage p { font-size: 0.86rem; color: var(--ink-soft); }
+.stage.done { background: var(--foam); }
+.stage.done .n::after { content: " · Done"; color: var(--sea); }
+.stage.now { border: 2px solid var(--sea); }
+.stage.now .n::after { content: " · Now"; color: var(--sea); }
+@media (max-width: 860px) { .stages { grid-template-columns: 1fr; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.4rem, 4vw, 3rem); }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+.tasks { list-style: none; padding: 0; }
+.tasks li { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.75rem 0; border-top: 1px solid var(--line); font-size: 0.96rem; }
+.tasks li:last-child { border-bottom: 1px solid var(--line); }
+.tick { flex: 0 0 1.4rem; height: 1.4rem; border-radius: 50%; border: 1.5px solid var(--ink-mute); display: grid; place-items: center; font-size: 0.8rem; margin-top: 0.15rem; }
+.tasks li.done .tick { background: var(--sea); border-color: var(--sea); color: #fff; }
+.tasks li.done .what { color: var(--ink-mute); }
+.tasks .when { display: block; font-size: 0.82rem; color: var(--ink-mute); }
+.pill { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.25em 0.7em; border-radius: 100px; background: var(--foam); color: var(--sea); }
+.pill.warm { background: #fff4d6; color: #6b5000; }
+.pill.off { background: #eef1f3; color: var(--ink-mute); }
+.homes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+.home { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.home img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.home .body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.home h3 { font-size: 1.1rem; }
+.home .facts { font-size: 0.86rem; color: var(--ink-soft); }
+.home .price { font-weight: 700; }
+.home .note { font-size: 0.9rem; color: var(--ink-soft); border-left: 3px solid var(--tide); padding-left: 0.7rem; }
+.home.passed { opacity: 0.6; }
+table.plan { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+table.plan th, table.plan td { text-align: left; padding: 0.75rem 0.6rem; border-top: 1px solid var(--line); vertical-align: top; }
+table.plan th { font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-mute); }
+table.plan td:first-child { white-space: nowrap; font-weight: 600; }
+@media (max-width: 600px) { table.plan, table.plan tbody, table.plan tr, table.plan td { display: block; } table.plan thead { display: none; } table.plan td { border: 0; padding: 0.2rem 0; } table.plan tr { border-top: 1px solid var(--line); padding: 0.7rem 0; } }
+.docs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.8rem; }
+.docs a { display: block; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; font-weight: 600; color: var(--ink); }
+.docs a span { display: block; font-weight: 400; font-size: 0.84rem; color: var(--ink-mute); }
+.docs a:hover { border-color: var(--sea); }
+.team { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.person { display: flex; gap: 0.9rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem; }
+.person img, .person .initials { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: 0 0 64px; }
+.person .initials { background: var(--foam); display: grid; place-items: center; font-weight: 700; color: var(--sea); }
+.person h3 { font-size: 1rem; }
+.person p { font-size: 0.86rem; color: var(--ink-soft); line-height: 1.45; }
+.person a { color: var(--sea); font-weight: 600; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="horizonGrad" x1="6" y1="10" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4FA6D6"></stop><stop offset="0.52" stop-color="#74CEC9"></stop><stop offset="1" stop-color="#A6D8EC"></stop></linearGradient></defs></svg>
+<div class="sample-bar">Sample portal for review. The client, homes and dates are made up.</div>
+<header class="site-header solid">
+  <div class="nav-inner">
+    <a aria-label="Vive Libre home" class="brand" href="/"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="13"></circle><line x1="9" y1="44" x2="55" y2="44"></line><line x1="15" y1="51" x2="49" y2="51"></line><line x1="23" y1="58" x2="41" y2="58"></line></svg><span class="brand-text">Vive Libre<span class="vl-sub">Costa Blanca</span></span></a>
+  </div>
+</header>
+
+<section class="page-hero on-sea portal-head">
+  <div class="wrap">
+    <span class="kicker">Your Vive Libre portal</span>
+    <h1 class="display" style="margin-top:0.9rem">Hello Tom and Clare.</h1>
+    <p class="lead">Here's where things stand with your move to the Costa Blanca. We update this page after every step, so it's always the latest picture.</p>
+    <div class="meta">
+      <span>Stage: <strong>Finding the right home</strong></span>
+      <span>Last updated: <strong>15 December 2026</strong></span>
+      <a class="signout" href="/portal/sample/logout">Sign out</a>
+    </div>
+  </div>
+</section>
+
+<nav class="p-nav" aria-label="Portal sections">
+  <div class="wrap">
+    <ul>
+      <li><a href="#journey">Your journey</a></li>
+      <li><a href="#next">Next steps</a></li>
+      <li><a href="#shortlist">Shortlist</a></li>
+      <li><a href="#visit">Your visit</a></li>
+      <li><a href="#documents">Documents</a></li>
+      <li><a href="#team">Your team</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <section class="p-section" id="journey">
+    <div class="wrap">
+      <h2>Your journey</h2>
+      <p class="sub">The same five stages as your welcome pack. From an agreed offer to keys usually takes around two months.</p>
+      <ol class="stages">
+        <li class="stage done"><span class="n">Stage 1</span><h3>Getting ready</h3><p>Discovery call, your brief and instruction, NIE and bank account under way.</p></li>
+        <li class="stage now"><span class="n">Stage 2</span><h3>Finding the right home</h3><p>We're previewing homes for you and planning your January visit.</p></li>
+        <li class="stage"><span class="n">Stage 3</span><h3>Agreeing the purchase</h3><p>Offer, reservation, legal checks and the private contract.</p></li>
+        <li class="stage"><span class="n">Stage 4</span><h3>Completion</h3><p>Signing at the notary and getting the keys.</p></li>
+        <li class="stage"><span class="n">Stage 5</span><h3>Settling in</h3><p>Utilities, padrón, residency, healthcare and introductions.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="p-section bg-sand" id="next">
+    <div class="wrap two">
+      <div>
+        <h2>For you to do</h2>
+        <p class="sub">Start these early: some take several weeks.</p>
+        <ul class="tasks">
+          <li class="done"><span class="tick">✓</span><span class="what">Sign your Client Instruction<span class="when">Done 28 November</span></span></li>
+          <li class="done"><span class="tick">✓</span><span class="what">Send passport copies and proof of address<span class="when">Done 29 November</span></span></li>
+          <li class="done"><span class="tick">✓</span><span class="what">Appoint your lawyer<span class="when">Done 4 December</span></span></li>
+          <li><span class="tick"></span><span class="what">NIE numbers: your lawyer has applied <span class="pill warm">In progress</span><span class="when">Expected early January</span></span></li>
+          <li><span class="tick"></span><span class="what">Open a Spanish bank account<span class="when">Estelle will book the appointment for your visit</span></span></li>
+          <li><span class="tick"></span><span class="what">Speak to your UK tax adviser about the move<span class="when">Before you make an offer</span></span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>What we're doing</h2>
+        <p class="sub">Our side of things this month.</p>
+        <ul class="tasks">
+          <li class="done"><span class="tick">✓</span><span class="what">Previewed 14 homes in Benissa, Moraira and Altea<span class="when">1–12 December</span></span></li>
+          <li class="done"><span class="tick">✓</span><span class="what">Shared a shortlist of four, with our notes<span class="when">13 December</span></span></li>
+          <li><span class="tick"></span><span class="what">Book your viewings for 13–15 January<span class="when">Waiting on your thoughts on the shortlist</span></span></li>
+          <li><span class="tick"></span><span class="what">Plan your orientation day around Moraira and Benissa<span class="when">By 20 December</span></span></li>
+          <li><span class="tick"></span><span class="what">Reserve your room at one of our partner hotels<span class="when">By 20 December</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section" id="shortlist">
+    <div class="wrap">
+      <h2>Your shortlist</h2>
+      <p class="sub">Homes we've seen in person and think meet your brief. Tell us which ones you'd like to view.</p>
+      <div class="homes">
+        <article class="home">
+          <img src="/images/photos/prop-benissa-coast.jpg" alt="Villa with sea views on the Benissa coast" loading="lazy">
+          <div class="body">
+            <span><span class="pill">Viewing suggested</span></span>
+            <h3>Sea-view villa, Benissa coast</h3>
+            <p class="facts"><span class="price">€1,450,000</span> · 4 bed · 3 bath · 310 m² on a 1,200 m² plot</p>
+            <p class="note">South-facing, with all-day winter sun on the terrace. Five minutes to the cala. The kitchen is dated, so allow for updating it.</p>
+          </div>
+        </article>
+        <article class="home">
+          <img src="/images/photos/prop-javea-port.jpg" alt="Modern home with a pool" loading="lazy">
+          <div class="body">
+            <span><span class="pill">Viewing suggested</span></span>
+            <h3>Contemporary home, Moraira</h3>
+            <p class="facts"><span class="price">€1,595,000</span> · 4 bed · 4 bath · 285 m² on a 900 m² plot</p>
+            <p class="note">Built in 2019, with the licence of first occupation in place. A level walk to the town. Just above your range, but the seller is open to offers.</p>
+          </div>
+        </article>
+        <article class="home">
+          <img src="/images/photos/prop-altea-hills.jpg" alt="Villa in Altea Hills" loading="lazy">
+          <div class="body">
+            <span><span class="pill warm">Off market</span></span>
+            <h3>Villa in a gated community, Altea Hills</h3>
+            <p class="facts"><span class="price">€1,380,000</span> · 3 bed · 3 bath · 260 m² on a 1,000 m² plot</p>
+            <p class="note">Not advertised: the owner asked us to bring buyers quietly. Wonderful views. Community fees are higher than most, and we're checking the minutes for planned works.</p>
+          </div>
+        </article>
+        <article class="home passed">
+          <img src="/images/photos/prop-calpe.jpg" alt="Apartment in Calpe" loading="lazy">
+          <div class="body">
+            <span><span class="pill off">Not for you</span></span>
+            <h3>Penthouse, Calpe</h3>
+            <p class="facts"><span class="price">€980,000</span> · 3 bed · 2 bath · 180 m²</p>
+            <p class="note">You felt it was too close to the main road. Kept here so you can see what we've ruled out.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section bg-sand" id="visit">
+    <div class="wrap">
+      <h2>Your visit, 12–16 January</h2>
+      <p class="sub">A draft plan. We'll confirm times a week before you fly.</p>
+      <table class="plan">
+        <thead><tr><th>When</th><th>What</th><th>With</th></tr></thead>
+        <tbody>
+          <tr><td>Mon 12 Jan</td><td>Arrive. Stay at one of our partner hotels in Moraira (to be confirmed).</td><td>Jane meets you for a drink at 6pm</td></tr>
+          <tr><td>Tue 13 Jan</td><td>Private orientation day: Moraira, Benissa coast and Teulada, with lunch to talk through first impressions.</td><td>Jane and Estelle</td></tr>
+          <tr><td>Wed 14 Jan</td><td>Viewings: Benissa coast villa (10am), Moraira contemporary home (12 noon).</td><td>Estelle</td></tr>
+          <tr><td>Thu 15 Jan</td><td>Viewing: Altea Hills villa (11am). Bank appointment (3pm).</td><td>Estelle</td></tr>
+          <tr><td>Fri 16 Jan</td><td>Second viewings if you'd like them. Meet your lawyer (by video if easier).</td><td>Jane</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="p-section" id="documents">
+    <div class="wrap">
+      <h2>Your documents</h2>
+      <p class="sub">Your personal documents stay in your private Google Drive folder, which only you and we can open.</p>
+      <ul class="docs">
+        <li><a href="#">Your private Drive folder <span>Passports, proof of funds, contracts</span></a></li>
+        <li><a href="#">Client welcome pack <span>PDF · how we'll work together</span></a></li>
+        <li><a href="#">Your vision form <span>As agreed on 26 November</span></a></li>
+        <li><a href="#">Client Instruction <span>Signed 28 November</span></a></li>
+        <li><a href="/buying-process">The buying process <span>Timings and costs</span></a></li>
+        <li><a href="/resources-cost">Costs of buying <span>Taxes and fees explained</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="p-section bg-sand" id="team">
+    <div class="wrap">
+      <h2>Your team</h2>
+      <p class="sub">Message either of us at any time. We reply within one working day, and much sooner once you're in the middle of a purchase.</p>
+      <div class="team">
+        <div class="person"><img src="/images/photos/jane.jpg" alt="Jane Heath"><div><h3>Jane Heath</h3><p>Vive Libre<br><a href="https://wa.me/447770447149">WhatsApp +44 7770 447149</a></p></div></div>
+        <div class="person"><img src="/images/photos/estelle.jpg" alt="Estelle Botsman"><div><h3>Estelle Botsman</h3><p>Vive Libre<br><a href="https://wa.me/34675981829">WhatsApp +34 675 98 18 29</a></p></div></div>
+        <div class="person"><span class="initials">L</span><div><h3>Your lawyer</h3><p>[Name], [firm]<br>[phone] · [email]</p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© 2026 Vive Libre · vivelibrespain.com</span>
+      <span>Independent buyer's agent &amp; relocation concierge · Costa Blanca North, Spain</span>
+    </div>
+  </div>
+</footer>
+<script src="/site.js?v=30" defer></script>
+</body>
+</html>
