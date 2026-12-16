@@ -21,7 +21,12 @@ Each client has a private page at `vivelibrespain.com/portal/<client>`, protecte
   Everyone, team and clients, signs in at `/portal-login` with a username and password. A team username (jane, estelle, alan) opens `/portal/team`; a client username opens that client's page.
   Current usernames: `jane`, `estelle`, `alan`. Remove an entry to lock that person out.
 - Signed in as the team, you can also open every client's own page. A client's password never opens a team page.
-- `team` and names starting `team-` are reserved: don't use them for clients.
+- `team`, `partners`, `login` and names starting `team-` or `partner-` are reserved: don't use them for clients.
+- Partners (estate agents, removals firms, hotels, advisers) sign in on the same `/portal-login` page and land on
+  `/portal/partners/<name>`. A partner login is the entry `partner-<name>`: `node scripts/portal-hash.mjs partner-<name> '<password>'`.
+  Copy `portal/partners/samplepartner.html` to `portal/partners/<name>.html` for each partner. Their username is `<name>`.
+- Every username must be unique across clients and partners: a partner and a client can't share one.
+- The example partner page is `/portal/partners/samplepartner` (username `samplepartner`).
 - The team home also has agent registrations (12 months each), referral fees and "How we work" (discovery calls, ID checks, fees,
   service levels). Each client's team page has a Fees and agents section and a contact log: add a line after every conversation.
 

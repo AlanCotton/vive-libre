@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css?v=30">
+<title>Partner portal | Vive Libre</title>
+<style>
+.sample-bar { background: #fff4d6; color: #5a4300; font-size: 0.85rem; text-align: center; padding: 0.5rem var(--pad); position: relative; z-index: 60; }
+.portal-head { padding-top: 120px; }
+.portal-head .meta { display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; margin-top: 1rem; color: #134c56; font-size: 0.92rem; }
+.portal-head .meta strong { color: #0c3a43; }
+.signout { margin-left: auto; font-weight: 600; color: #0c3a43; text-decoration: underline; text-underline-offset: 3px; }
+.p-nav { position: sticky; top: 72px; z-index: 20; background: var(--shell); border-bottom: 1px solid var(--line); }
+.p-nav ul { list-style: none; padding: 0; display: flex; gap: 1.4rem; overflow-x: auto; padding-block: 0.8rem; font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
+.p-nav a { color: var(--sea); }
+.p-section { padding-block: clamp(2.6rem, 5vw, 4rem); border-bottom: 1px solid var(--line); scroll-margin-top: 130px; }
+.p-section h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.4rem; }
+.p-section .sub { color: var(--ink-soft); margin-bottom: 1.6rem; max-width: 60ch; }
+.stages { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.8rem; }
+.stage { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; background: #fff; }
+.stage .n { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-mute); }
+.stage h3 { font-size: 1.05rem; margin: 0.3rem 0; }
+.stage p { font-size: 0.86rem; color: var(--ink-soft); }
+.stage.done { background: var(--foam); }
+.stage.done .n::after { content: " · Done"; color: var(--sea); }
+.stage.now { border: 2px solid var(--sea); }
+.stage.now .n::after { content: " · Now"; color: var(--sea); }
+@media (max-width: 860px) { .stages { grid-template-columns: 1fr; } }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.4rem, 4vw, 3rem); }
+@media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+.tasks { list-style: none; padding: 0; }
+.tasks li { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.75rem 0; border-top: 1px solid var(--line); font-size: 0.96rem; }
+.tasks li:last-child { border-bottom: 1px solid var(--line); }
+.tick { flex: 0 0 1.4rem; height: 1.4rem; border-radius: 50%; border: 1.5px solid var(--ink-mute); display: grid; place-items: center; font-size: 0.8rem; margin-top: 0.15rem; }
+.tasks li.done .tick { background: var(--sea); border-color: var(--sea); color: #fff; }
+.tasks li.done .what { color: var(--ink-mute); }
+.tasks .when { display: block; font-size: 0.82rem; color: var(--ink-mute); }
+.pill { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.25em 0.7em; border-radius: 100px; background: var(--foam); color: var(--sea); }
+.pill.warm { background: #fff4d6; color: #6b5000; }
+.pill.off { background: #eef1f3; color: var(--ink-mute); }
+.homes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+.home { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.home img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.home .body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.home h3 { font-size: 1.1rem; }
+.home .facts { font-size: 0.86rem; color: var(--ink-soft); }
+.home .price { font-weight: 700; }
+.home .note { font-size: 0.9rem; color: var(--ink-soft); border-left: 3px solid var(--tide); padding-left: 0.7rem; }
+.home.passed { opacity: 0.6; }
+table.plan { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+table.plan th, table.plan td { text-align: left; padding: 0.75rem 0.6rem; border-top: 1px solid var(--line); vertical-align: top; }
+table.plan th { font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-mute); }
+table.plan td:first-child { white-space: nowrap; font-weight: 600; }
+@media (max-width: 600px) { table.plan, table.plan tbody, table.plan tr, table.plan td { display: block; } table.plan thead { display: none; } table.plan td { border: 0; padding: 0.2rem 0; } table.plan tr { border-top: 1px solid var(--line); padding: 0.7rem 0; } }
+.docs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0.8rem; }
+.docs a { display: block; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1rem; font-weight: 600; color: var(--ink); }
+.docs a span { display: block; font-weight: 400; font-size: 0.84rem; color: var(--ink-mute); }
+.docs a:hover { border-color: var(--sea); }
+.team { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+.person { display: flex; gap: 0.9rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem; }
+.person img, .person .initials { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: 0 0 64px; }
+.person .initials { background: var(--foam); display: grid; place-items: center; font-weight: 700; color: var(--sea); }
+.person h3 { font-size: 1rem; }
+.person p { font-size: 0.86rem; color: var(--ink-soft); line-height: 1.45; }
+.person a { color: var(--sea); font-weight: 600; }
+.intros td .who { font-weight: 600; }
+.intros td small { display: block; color: var(--ink-mute); font-size: 0.82rem; }
+.terms { list-style: none; padding: 0; }
+.terms li { padding: 0.75rem 0; border-top: 1px solid var(--line); font-size: 0.96rem; }
+.terms li:last-child { border-bottom: 1px solid var(--line); }
+.terms strong { display: block; font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 0.15rem; }
+.steps { list-style: none; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; gap: 0.9rem; padding: 0.75rem 0; border-top: 1px solid var(--line); font-size: 0.96rem; }
+.steps li:last-child { border-bottom: 1px solid var(--line); }
+.steps li::before { content: counter(s); flex: 0 0 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--foam); color: var(--sea); font-weight: 700; display: grid; place-items: center; font-size: 0.85rem; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; margin-bottom: 1.6rem; }
+.stat { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem; }
+.stat .v { font-size: 1.8rem; font-weight: 700; color: var(--ink); line-height: 1.1; }
+.stat .l { font-size: 0.82rem; color: var(--ink-mute); }
+@media (max-width: 760px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="horizonGrad" x1="6" y1="10" x2="58" y2="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4FA6D6"></stop><stop offset="0.52" stop-color="#74CEC9"></stop><stop offset="1" stop-color="#A6D8EC"></stop></linearGradient></defs></svg>
+<div class="sample-bar">Sample partner page for review. The partner, clients and dates are made up.</div>
+<header class="site-header solid">
+  <div class="nav-inner">
+    <a aria-label="Vive Libre home" class="brand" href="/"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="26" r="13"></circle><line x1="9" y1="44" x2="55" y2="44"></line><line x1="15" y1="51" x2="49" y2="51"></line><line x1="23" y1="58" x2="41" y2="58"></line></svg><span class="brand-text">Vive Libre<span class="vl-sub">Costa Blanca</span></span></a>
+  </div>
+</header>
+
+<section class="page-hero on-sea portal-head">
+  <div class="wrap">
+    <span class="kicker">Your Vive Libre partner page</span>
+    <h1 class="display" style="margin-top:0.9rem">Hello Sarah.</h1>
+    <p class="lead">Thank you for the clients you've introduced to us. This page shows each introduction, where it has got to and what we owe you. We update it whenever something changes.</p>
+    <div class="meta">
+      <span>Partner: <strong>Harbour Lane Estates (sample)</strong></span>
+      <span>Last updated: <strong>16 December 2026</strong></span>
+      <a class="signout" href="/portal/partners/samplepartner/logout">Sign out</a>
+    </div>
+  </div>
+</section>
+
+<nav class="p-nav" aria-label="Partner page sections">
+  <div class="wrap">
+    <ul>
+      <li><a href="#introductions">Your introductions</a></li>
+      <li><a href="#introduce">Introduce a client</a></li>
+      <li><a href="#agreement">Your agreement</a></li>
+      <li><a href="#share">To share with clients</a></li>
+      <li><a href="#team">Your contacts</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <section class="p-section" id="introductions">
+    <div class="wrap">
+      <h2>Your introductions</h2>
+      <p class="sub">We only share a client's progress with you when they've agreed to it. Fees are paid once the purchase completes and we've received ours.</p>
+      <div class="stats">
+        <div class="stat"><div class="v">5</div><div class="l">Introductions</div></div>
+        <div class="stat"><div class="v">3</div><div class="l">Instructed us</div></div>
+        <div class="stat"><div class="v">1</div><div class="l">Completed</div></div>
+        <div class="stat"><div class="v">1</div><div class="l">Fee paid</div></div>
+      </div>
+      <table class="plan intros">
+        <thead><tr><th>Client</th><th>Introduced</th><th>Where things stand</th><th>Your fee</th></tr></thead>
+        <tbody>
+          <tr><td><span class="who">Tom and Clare B.</span><small>Benissa and Moraira</small></td><td>18 Nov 2026<small>Registered 19 Nov</small></td><td><span class="pill">Finding a home</span><small>Viewings booked for 13–15 January</small></td><td><span class="pill off">On completion</span></td></tr>
+          <tr><td><span class="who">Mark P.</span><small>Jávea</small></td><td>2 Oct 2026<small>Registered 3 Oct</small></td><td><span class="pill">Agreeing the purchase</span><small>Offer accepted; private contract due January</small></td><td><span class="pill off">On completion</span></td></tr>
+          <tr><td><span class="who">Helen and David R.</span><small>Altea</small></td><td>21 Jul 2026<small>Registered 22 Jul</small></td><td><span class="pill">Completed</span><small>Keys handed over 28 November</small></td><td><span class="pill">Paid 10 Dec</span></td></tr>
+          <tr><td><span class="who">Susan K.</span><small>Calpe</small></td><td>9 Dec 2026<small>Registered 10 Dec</small></td><td><span class="pill warm">Discovery call</span><small>Booked for 18 December</small></td><td><span class="pill off">If they buy with us</span></td></tr>
+          <tr><td><span class="who">James W.</span><small>Dénia</small></td><td>14 Jun 2026<small>Registered 15 Jun</small></td><td><span class="pill off">Not going ahead</span><small>Decided to rent first; we'll let you know if that changes</small></td><td><span class="pill off">None</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="p-section bg-sand" id="introduce">
+    <div class="wrap two">
+      <div>
+        <h2>Introduce a client</h2>
+        <p class="sub">Send us their details once they've agreed to hear from us.</p>
+        <ol class="steps">
+          <li>Email or message us with their name, contact details and where they're thinking of buying.</li>
+          <li>We register the introduction with you in writing within two working days.</li>
+          <li>We offer them a free discovery call. If they instruct us, they appear on this page.</li>
+          <li>We pay your fee once their purchase completes and we've received ours.</li>
+        </ol>
+      </div>
+      <div>
+        <h2>Send an introduction</h2>
+        <p class="sub">Whichever is easiest for you.</p>
+        <ul class="docs">
+          <li><a href="mailto:hello@vivelibrespain.com?subject=Introduction%20from%20Harbour%20Lane%20Estates">Email us <span>hello@vivelibrespain.com</span></a></li>
+          <li><a href="https://wa.me/447770447149">WhatsApp Jane <span>+44 7770 447149</span></a></li>
+          <li><a href="https://wa.me/34675981829">WhatsApp Estelle <span>+34 675 98 18 29</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section" id="agreement">
+    <div class="wrap two">
+      <div>
+        <h2>Your agreement</h2>
+        <p class="sub">The main points. The signed agreement is the one that counts.</p>
+        <ul class="terms">
+          <li><strong>Signed</strong>12 March 2026</li>
+          <li><strong>Referral fee</strong>As set out in your agreement</li>
+          <li><strong>When it's paid</strong>Once the purchase completes and we've received our fee</li>
+          <li><strong>Registering introductions</strong>In writing, within two working days</li>
+          <li><strong>Telling clients</strong>We tell our clients about any referral fee we pay or receive</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Documents</h2>
+        <p class="sub">Kept in a shared Google Drive folder that only you and we can open.</p>
+        <ul class="docs">
+          <li><a href="#">Your signed agreement <span>PDF · 12 March 2026</span></a></li>
+          <li><a href="#">Fee statements <span>One for each payment</span></a></li>
+          <li><a href="#">Our logo and a short description <span>For your website or brochures</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section bg-sand" id="share">
+    <div class="wrap">
+      <h2>To share with your clients</h2>
+      <p class="sub">Pages from our website that answer the questions clients usually ask first.</p>
+      <ul class="docs">
+        <li><a href="/how-it-works">How we work <span>From the first call to settling in</span></a></li>
+        <li><a href="/buying-process">The buying process <span>Each step and how long it takes</span></a></li>
+        <li><a href="/resources-cost">Costs of buying <span>Taxes and fees explained</span></a></li>
+        <li><a href="/how-it-works#buying-safely">Buying safely <span>The checks we make</span></a></li>
+        <li><a href="/areas">Areas and homes <span>The towns of the Costa Blanca North</span></a></li>
+        <li><a href="/contact">Book a discovery call <span>Free, with no obligation</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="p-section" id="team">
+    <div class="wrap">
+      <h2>Your contacts</h2>
+      <p class="sub">Message either of us at any time. We reply within one working day.</p>
+      <div class="team">
+        <div class="person"><img src="/images/photos/jane.jpg" alt="Jane Heath"><div><h3>Jane Heath</h3><p>Vive Libre<br><a href="https://wa.me/447770447149">WhatsApp +44 7770 447149</a></p></div></div>
+        <div class="person"><img src="/images/photos/estelle.jpg" alt="Estelle Botsman"><div><h3>Estelle Botsman</h3><p>Vive Libre<br><a href="https://wa.me/34675981829">WhatsApp +34 675 98 18 29</a></p></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom">
+      <span>© 2026 Vive Libre · vivelibrespain.com</span>
+      <span>Independent buyer's agent &amp; relocation concierge · Costa Blanca North, Spain</span>
+    </div>
+  </div>
+</footer>
+<script src="/site.js?v=30" defer></script>
+</body>
+</html>

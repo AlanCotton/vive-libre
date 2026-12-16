@@ -16,7 +16,12 @@
  *   GET  /portal/team/logout       -> clears the team cookie
  * Each of us signs in with a username and password. A team login is the entry "team-<username>"
  * in PORTAL_CLIENTS (e.g. "team-jane"); removing an entry locks out only that person.
- * A team cookie also opens every client's own page, so we can see exactly what they see.
+ * A team cookie also opens every client's and partner's own page, so we can see exactly what they see.
+ *
+ * Partner pages (estate agents, removals firms, hotels, advisers who introduce clients):
+ *   GET  /portal/partners/<name>         -> that partner's page; a partner login is "partner-<name>" in PORTAL_CLIENTS
+ *   GET  /portal/partners/<name>/logout  -> clears the partner cookie
+ * Partners sign in on the same /portal-login page; their username is <name>.
  * A client cookie never opens a team page.
  *
  * Settings (Vercel project > Settings > Environment Variables, never in this repo):
@@ -152,7 +157,7 @@ async function anyLogin(request, known, secret) {
     username = String(form.get('username') || '').trim().toLowerCase();
   } catch { /* empty */ }
   const fail = redirect(back + '?e=1' + (username && /^[a-z0-9-]{2,40}$/.test(username) ? `&c=${encodeURIComponent(username)}` : ''));
-  if (!password || !/^[a-z0-9-]{2,40}$/.test(username) || username.startsWith('team-')) return fail;
+  if (!password || !/^[a-z0-9-]{2,40}$/.test(username) || username.startsWith('team-') || username.startsWith('partner-')) return fail;
   const member = `team-${username}`;
   if (teamMembers(known).includes(member)) {
     const [salt, hash] = String(known[member]).split(':');
@@ -163,13 +168,20 @@ async function anyLogin(request, known, secret) {
     }
     return fail;
   }
-  if (username === TEAM || username === 'login' || !known[username]) return fail;
+  const partner = `partner-${username}`;
+  if (known[partner]) {
+    const res = await login(request, partner, known[partner], secret, cookieName(partner), `/portal/partners/${username}`, back + '?x=1', password);
+    return res.headers.get('Location').startsWith('/portal/') ? res : fail;
+  }
+  if (RESERVED.includes(username) || username.startsWith('partner-') || !known[username]) return fail;
   const res = await login(request, username, known[username], secret, cookieName(username), `/portal/${username}`, back + '?x=1', password);
   return res.headers.get('Location').startsWith('/portal/') ? res : fail;
 }
 
 const NEXT = () => new Response(null, { headers: { 'x-middleware-next': '1' } });
 const TEAM = 'team';
+const PARTNERS = 'partners';
+const RESERVED = [TEAM, PARTNERS, 'login'];
 const TEAM_COOKIE = 'vl_portal_team';
 
 export default async function middleware(request) {
@@ -197,8 +209,22 @@ export default async function middleware(request) {
     return redirect('/portal-login');
   }
 
+  // Partner pages: /portal/partners/<name>, behind that partner's login (or the team login).
+  if (client === PARTNERS) {
+    const who = (parts[2] || '').toLowerCase();
+    const sub = parts[3] || '';
+    const entry = `partner-${who}`;
+    if (!secret || !/^[a-z0-9-]{2,40}$/.test(who) || !known[entry]) return redirect('/portal-login');
+    const name = cookieName(entry);
+    const path = `/portal/partners/${who}`;
+    if (sub === 'logout') return redirect('/portal-login?out=1', `${name}=; Path=${path}; Max-Age=0; HttpOnly; Secure; SameSite=Lax`);
+    if (await validCookie(request, name, entry, known[entry], secret)) return NEXT();
+    if (await validTeamCookie(request, known, secret)) return NEXT();
+    return redirect(`/portal-login?c=${encodeURIComponent(who)}`);
+  }
+
   // No client named, unknown client, or portal not configured: send to the login page.
-  if (!client || !/^[a-z0-9-]{2,40}$/.test(client) || client.startsWith('team-') || !secret || !known[client]) {
+  if (!client || !/^[a-z0-9-]{2,40}$/.test(client) || client.startsWith('team-') || client.startsWith('partner-') || client === 'login' || !secret || !known[client]) {
     if (action === 'login') return redirect(`/portal-login?c=${encodeURIComponent(client)}&e=1`);
     return redirect('/portal-login' + (client ? `?c=${encodeURIComponent(client)}` : ''));
   }
