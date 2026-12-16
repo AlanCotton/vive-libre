@@ -11,7 +11,7 @@ Each client has a private page at `vivelibrespain.com/portal/<client>`, protecte
    `{"smith":"…","jones":"…"}`. Redeploy so the change takes effect.
 4. Send the client the link and password separately (e.g. link by email, password by WhatsApp).
 
-## Team pages (Jane and Estelle only)
+## Team pages (Jane, Estelle and Alan only)
 - `/portal/team` lists every client: lead, stage, next step, next key date and links. Add a row for each new client.
 - `/portal/team/<client>` is our private page for that client: the 11-step checklist under the client's five stages,
   client record, discovery call notes, early purchase checks, purchase contacts, purchase checks and a notes log.
@@ -20,7 +20,9 @@ Each client has a private page at `vivelibrespain.com/portal/<client>`, protecte
   `node scripts/portal-hash.mjs team '<password>'`, add it alongside the clients and redeploy.
   Sign in at `/portal-login?c=team`.
 - Signed in as the team, you can also open every client's own page. A client's password never opens a team page.
-- `team` is reserved: don't use it as a client name.
+- Personal team logins: add an entry named `team-<name>` (e.g. `node scripts/portal-hash.mjs team-alan '<password>'`).
+  It has the same access as the shared team password and can be removed on its own. Alan has one.
+- `team` and names starting `team-` are reserved: don't use them for clients.
 - The team home also has agent registrations (12 months each), referral fees and "How we work" (discovery calls, ID checks, fees,
   service levels). Each client's team page has a Fees and agents section and a contact log: add a line after every conversation.
 
