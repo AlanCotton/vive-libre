@@ -18,7 +18,7 @@ Each client has a private page at `vivelibrespain.com/portal/<client>`, protecte
   Copy `portal/team/sample.html` to `portal/team/<client>.html` when you add a client.
 - Each of us has a username and password. A team login is the entry `team-<username>` in `PORTAL_CLIENTS`:
   `node scripts/portal-hash.mjs team-jane '<password>'`. Add it alongside the clients and redeploy.
-  Sign in at `/portal-login?c=team` (there's also a "Team sign-in" link on the client sign-in page).
+  Everyone, team and clients, signs in at `/portal-login` with a username and password. A team username (jane, estelle, alan) opens `/portal/team`; a client username opens that client's page.
   Current usernames: `jane`, `estelle`, `alan`. Remove an entry to lock that person out.
 - Signed in as the team, you can also open every client's own page. A client's password never opens a team page.
 - `team` and names starting `team-` are reserved: don't use them for clients.

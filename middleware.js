@@ -2,6 +2,8 @@
  * Client portal protection (Vercel Routing Middleware).
  *
  * Every request under /portal/ passes through here before any file is served.
+ *   POST /portal/login             -> the one sign-in form for everyone (username + password).
+ *                                     A team username goes to /portal/team; a client's goes to /portal/<client>.
  *   GET  /portal/<client>          -> page, if the visitor has a valid cookie for <client>;
  *                                     otherwise a redirect to /portal-login?c=<client>
  *   POST /portal/<client>/login    -> checks the password, sets the cookie, redirects to the page
@@ -85,10 +87,12 @@ async function validCookie(request, name, who, stored, secret) {
   return Number(expires) > Date.now() / 1000 && safeEqual(sig, await sign(`${who}.${expires}.${hash}`, secret));
 }
 
-async function login(request, who, stored, secret, name, path, back) {
+async function login(request, who, stored, secret, name, path, back, given) {
   if (request.method !== 'POST') return redirect(back);
-  let password = '';
-  try { password = String((await request.formData()).get('password') || ''); } catch { /* empty */ }
+  let password = given || '';
+  if (given === undefined) {
+    try { password = String((await request.formData()).get('password') || ''); } catch { /* empty */ }
+  }
   const [salt, hash] = String(stored).split(':');
   const ok = password && salt && hash && safeEqual(await pbkdf2(password, salt), hash);
   if (!ok) return redirect(back + '&e=1');
@@ -136,6 +140,34 @@ async function validTeamCookie(request, known, secret) {
   return Number(expires) > Date.now() / 1000 && safeEqual(sig, await sign(`team.${member}.${expires}.${hash}`, secret));
 }
 
+// One sign-in for everyone: a team username opens the team area, a client username opens that client's page.
+async function anyLogin(request, known, secret) {
+  const back = '/portal-login';
+  if (request.method !== 'POST') return redirect(back);
+  let password = '';
+  let username = '';
+  try {
+    const form = await request.formData();
+    password = String(form.get('password') || '');
+    username = String(form.get('username') || '').trim().toLowerCase();
+  } catch { /* empty */ }
+  const fail = redirect(back + '?e=1' + (username && /^[a-z0-9-]{2,40}$/.test(username) ? `&c=${encodeURIComponent(username)}` : ''));
+  if (!password || !/^[a-z0-9-]{2,40}$/.test(username) || username.startsWith('team-')) return fail;
+  const member = `team-${username}`;
+  if (teamMembers(known).includes(member)) {
+    const [salt, hash] = String(known[member]).split(':');
+    if (salt && hash && safeEqual(await pbkdf2(password, salt), hash)) {
+      const expires = Math.floor(Date.now() / 1000) + COOKIE_DAYS * 86400;
+      const value = `${expires}.${member}.${await sign(`team.${member}.${expires}.${hash}`, secret)}`;
+      return redirect('/portal/team', `${TEAM_COOKIE}=${value}; Path=/portal; Max-Age=${COOKIE_DAYS * 86400}; HttpOnly; Secure; SameSite=Lax`);
+    }
+    return fail;
+  }
+  if (username === TEAM || username === 'login' || !known[username]) return fail;
+  const res = await login(request, username, known[username], secret, cookieName(username), `/portal/${username}`, back + '?x=1', password);
+  return res.headers.get('Location').startsWith('/portal/') ? res : fail;
+}
+
 const NEXT = () => new Response(null, { headers: { 'x-middleware-next': '1' } });
 const TEAM = 'team';
 const TEAM_COOKIE = 'vl_portal_team';
@@ -148,15 +180,21 @@ export default async function middleware(request) {
   const secret = process.env.PORTAL_SECRET;
   const known = clients();
 
+  // The shared sign-in form.
+  if (client === 'login' && !action) {
+    if (!secret) return redirect('/portal-login?e=1');
+    return anyLogin(request, known, secret);
+  }
+
   // Team area: /portal/team and /portal/team/<client>, behind each person's team login.
   if (client === TEAM) {
-    if (!secret || teamMembers(known).length === 0) return redirect('/portal-login?c=team');
+    if (!secret || teamMembers(known).length === 0) return redirect('/portal-login');
     if (action === 'logout') {
-      return redirect('/portal-login?c=team&out=1', `${TEAM_COOKIE}=; Path=/portal; Max-Age=0; HttpOnly; Secure; SameSite=Lax`);
+      return redirect('/portal-login?out=1', `${TEAM_COOKIE}=; Path=/portal; Max-Age=0; HttpOnly; Secure; SameSite=Lax`);
     }
     if (action === 'login') return teamLogin(request, known, secret);
     if (await validTeamCookie(request, known, secret)) return NEXT();
-    return redirect('/portal-login?c=team');
+    return redirect('/portal-login');
   }
 
   // No client named, unknown client, or portal not configured: send to the login page.
