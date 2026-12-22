@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /portal
-Disallow: /portal-login
+# The sign-in page may be crawled so search engines can read its noindex tag and drop it.
+Allow: /portal-login
 
 Sitemap: https://vivelibrespain.com/sitemap.xml
