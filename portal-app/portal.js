@@ -91,7 +91,8 @@
       return '<article class="home' + (off ? ' passed' : '') + '">' + (url(h.photo) ? '<img src="' + url(h.photo) + '" alt="' + esc(h.home) + '" loading="lazy">' : '') +
         '<div class="body">' + (h.status ? '<span><span class="' + pill + '">' + esc(h.status) + '</span></span>' : '') + '<h3>' + esc(h.home) + '</h3>' +
         '<p class="facts">' + (h.price ? '<span class="price">' + esc(h.price) + '</span>' + (h.details ? ' · ' : '') : '') + esc(h.details) + '</p>' +
-        (h.note ? '<p class="note">' + esc(h.note) + '</p>' : '') + '</div></article>';
+        (h.note ? '<p class="note">' + esc(h.note) + '</p>' : '') +
+        (url(h.video) ? '<p class="video"><a href="' + url(h.video) + '" target="_blank" rel="noopener">Take a video tour</a></p>' : '') + '</div></article>';
     }).join('');
     var plan = d.visit.rows.length ? '<table class="plan"><thead><tr><th>When</th><th>What</th><th>With</th></tr></thead><tbody>' +
       d.visit.rows.map(function (r) { return '<tr><td>' + esc(r.when) + '</td><td>' + esc(r.what) + '</td><td>' + esc(r.with) + '</td></tr>'; }).join('') + '</tbody></table>' : '';
@@ -108,7 +109,7 @@
         (c.phone || c.email ? '<br>' + [c.phone, c.email].filter(Boolean).map(esc).join(' · ') : '') + '</p></div></div>';
     }).join('');
     var items = [['journey', 'Your journey'], ['next', 'Next steps']];
-    if (homes) items.push(['shortlist', 'Shortlist']);
+    if (homes) items.push(['shortlist', 'Handpicked homes']);
     if (plan) items.push(['visit', 'Your visit']);
     items.push(['documents', 'Documents'], ['team', 'Your team']);
     app.innerHTML =
@@ -120,10 +121,10 @@
       section('journey', 'Your journey', 'The same five stages as your welcome pack. From an agreed offer to keys usually takes around two months.', stages) +
       '<section class="p-section bg-sand" id="next"><div class="wrap two"><div><h2>For you to do</h2><p class="sub">Start these early: some take several weeks.</p>' + tasks('client') +
       '</div><div><h2>What we\'re doing</h2><p class="sub">Our side of things at the moment.</p>' + tasks('us') + '</div></div></section>' +
-      (homes ? section('shortlist', 'Your shortlist', 'Homes we\'ve seen in person and think meet your brief. Tell us which ones you\'d like to view.', '<div class="homes">' + homes + '</div>') : '') +
+      (homes ? section('shortlist', 'Properties we\'ve handpicked', 'Each one viewed in person and chosen with your requirements in mind. Have a look at our recommendations and let us know which you\'d like to see.', '<div class="homes">' + homes + '</div>') : '') +
       (plan ? section('visit', d.visit.heading || 'Your visit', esc(d.visit.note), plan, true) : '') +
       section('documents', 'Your documents', 'Your personal documents stay in your private Google Drive folder, which only you and we can open.', docs(documents), !plan) +
-      section('team', 'Your team', 'Message either of us at any time. We reply within one working day, and much sooner once you\'re in the middle of a purchase.', '<div class="team">' + people + '</div>', !!plan) +
+      section('team', 'Your team', 'Message either of us at any time.', '<div class="team">' + people + '</div>', !!plan) +
       '</main>';
   }
 
@@ -158,14 +159,9 @@
       head('Your Vive Libre partner page', 'Hello ' + (d.greeting || '') + '.', 'Thank you for the clients you\'ve introduced to us. This page shows each introduction, where it has got to and what we owe you. We update it whenever something changes.',
         '<span>Partner: <strong>' + esc(d.business) + '</strong></span>' + (d.lastUpdated ? '<span>Last updated: <strong>' + esc(d.lastUpdated) + '</strong></span>' : '') +
         '<a class="signout" href="/portal/partners/' + esc(d.username) + '/logout">Sign out</a>') +
-      nav([['introductions', 'Your introductions'], ['introduce', 'Introduce a client'], ['agreement', 'Your agreement'], ['share', 'To share with clients'], ['team', 'Your contacts']], 'Partner page sections') +
+      nav([['introduce', 'Introduce a client'], ['introductions', 'Your introductions'], ['agreement', 'Your agreement'], ['share', 'To share with clients'], ['team', 'Your contacts']], 'Partner page sections') +
       '<main>' +
-      section('introductions', 'Your introductions', 'We only share a client\'s progress with you when they\'ve agreed to it. Fees are paid once the purchase completes and we\'ve received ours.',
-        '<div class="stats"><div class="stat"><div class="v">' + s.introductions + '</div><div class="l">Introductions</div></div><div class="stat"><div class="v">' + s.instructed +
-        '</div><div class="l">Instructed us</div></div><div class="stat"><div class="v">' + s.completed + '</div><div class="l">Completed</div></div><div class="stat"><div class="v">' + s.feesPaid +
-        '</div><div class="l">Fee paid</div></div></div>' +
-        (rows ? '<table class="plan intros"><thead><tr><th>Client</th><th>Introduced</th><th>Where things stand</th><th>Your fee</th></tr></thead><tbody>' + rows + '</tbody></table>' : '<p class="blank">No introductions yet.</p>')) +
-      '<section class="p-section bg-sand" id="introduce"><div class="wrap two"><div><h2>Introduce a client</h2><p class="sub">Send us their details once they\'ve agreed to hear from us.</p>' +
+      '<section class="p-section" id="introduce"><div class="wrap two"><div><h2>Introduce a client</h2><p class="sub">Send us their details once they\'ve agreed to hear from us.</p>' +
       '<ol class="steps"><li>Send us their name, contact details and where they\'re thinking of buying, using the form or by email or WhatsApp.</li><li>We register the introduction with you in writing within two working days.</li>' +
       '<li>We offer them a free discovery call. If they instruct us, you\'ll see their progress here, if they\'ve agreed to that.</li><li>We pay your fee once their purchase completes and we\'ve received ours.</li></ol>' +
       '<ul class="docs" style="margin-top:1.4rem"><li><a href="mailto:hello@vivelibrespain.com?subject=' + encodeURIComponent('Introduction from ' + (d.business || '')) + '">Email us <span>hello@vivelibrespain.com</span></a></li>' +
@@ -173,6 +169,11 @@
       '<div><h2>Send an introduction</h2>' + (sent ? '<p class="p-notice">Thank you. We\'ve received your introduction and will register it with you in writing within two working days.</p>' : '') +
       (failed ? '<p class="p-notice warn">Sorry, that didn\'t go through. Please try again, or email or WhatsApp us instead.</p>' : '') +
       '<p class="sub">It appears in your introductions straight away.</p>' + form + '</div></div></section>' +
+      section('introductions', 'Your introductions', 'We only share a client\'s progress with you when they\'ve agreed to it. Fees are paid once the purchase completes and we\'ve received ours.',
+        '<div class="stats"><div class="stat"><div class="v">' + s.introductions + '</div><div class="l">Introductions</div></div><div class="stat"><div class="v">' + s.instructed +
+        '</div><div class="l">Instructed us</div></div><div class="stat"><div class="v">' + s.completed + '</div><div class="l">Completed</div></div><div class="stat"><div class="v">' + s.feesPaid +
+        '</div><div class="l">Fee paid</div></div></div>' +
+        (rows ? '<table class="plan intros"><thead><tr><th>Client</th><th>Introduced</th><th>Where things stand</th><th>Your fee</th></tr></thead><tbody>' + rows + '</tbody></table>' : '<p class="blank">No introductions yet.</p>'), true) +
       '<section class="p-section" id="agreement"><div class="wrap two"><div><h2>Your agreement</h2><p class="sub">The main points. The signed agreement is the one that counts.</p><ul class="terms">' +
       '<li><strong>Signed</strong>' + blank(d.agreementSigned, 'Not yet signed') + '</li><li><strong>Referral fee</strong>' + esc(d.referralFee || 'As set out in your agreement') + '</li>' +
       '<li><strong>When it\'s paid</strong>Once the purchase completes and we\'ve received our fee</li><li><strong>Registering introductions</strong>In writing, within two working days</li>' +
@@ -185,7 +186,7 @@
         { title: 'Buying safely', description: 'The checks we make', link: '/how-it-works#buying-safely' },
         { title: 'Areas and homes', description: 'The towns of the Costa Blanca North', link: '/areas' },
         { title: 'Book a discovery call', description: 'Free, with no obligation', link: '/contact' }]), true) +
-      section('team', 'Your contacts', 'Message either of us at any time. We reply within one working day.', '<div class="team">' + PEOPLE + '</div>') +
+      section('team', 'Your contacts', 'Message either of us at any time.', '<div class="team">' + PEOPLE + '</div>') +
       '</main>';
   }
 

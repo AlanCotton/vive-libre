@@ -116,3 +116,5 @@ table.rec thead th { width: auto; font-size: 0.75rem; letter-spacing: 0.05em; te
 .chip.on b { color: #fff; }
 #prospects .counts { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
 #prospects td .pill { white-space: nowrap; }
+.home .video { margin-top: 0.6rem; font-size: 0.9rem; font-weight: 600; }
+.home .video a { color: var(--tide); }

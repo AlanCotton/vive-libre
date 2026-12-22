@@ -69,7 +69,7 @@ function clientView_(id) {
       return { for: r['For'], task: r['Task'], status: r['Status'], when: r['When or note'] };
     }),
     shortlist: tab_('Shortlist').filter(mine).map(function (r) {
-      return { home: r['Home'], price: r['Price'], details: r['Details'], note: r['Our note'], status: r['Status'], photo: r['Photo'] };
+      return { home: r['Home'], price: r['Price'], details: r['Details'], note: r['Our note'], status: r['Status'], photo: r['Photo'], video: r['Video'] };
     }),
     visit: {
       heading: c['Visit heading'],
